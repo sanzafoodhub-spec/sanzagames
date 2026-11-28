@@ -84,3 +84,6 @@ html:not(.sanza-magic-on) .sanza-halloween-corner,html:not(.sanza-magic-on) .san
 .yupbro-dance-shades .shade-bridge{width:10px;height:4px;border-radius:4px;background:#08090d;flex:0 0 10px}
 @keyframes yupbroShadesDrop{0%{opacity:0;transform:translate(-50%,-50%) translateY(-18px) rotate(-5deg) scale(.35)}75%{opacity:1;transform:translate(-50%,-50%) translateY(2px) rotate(-5deg) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) translateY(0) rotate(-5deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.yupbro-wearing-shades .yupbro-dance-shades{animation:none;opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}}
+
+/* Welcome countdown and Christmas greeting */
+.sanza-xmas-greeting{box-sizing:border-box;flex-shrink:0;width:min(100%,560px);margin:0 auto 8px;padding:8px;border:1px solid #e6bf64;border-radius:12px;background:linear-gradient(120deg,#173f31,#752b35);color:#fff3c8;text-align:center;font:800 clamp(13px,3.6vw,19px)/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 3px 12px #0004}

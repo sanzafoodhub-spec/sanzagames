@@ -4,6 +4,24 @@ const crypto = require("node:crypto");
 // SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, TURNSTILE_SECRET_KEY
 // Never expose the service-role key to browser code.
 
+const OWNER_PUSH_ID = "68548953-f190-448e-87e4-3a51d84869b7";
+const PUSH_ACTIVE_MS = 45000;
+function pushConfigured(){return !!(process.env.VAPID_PUBLIC_KEY&&process.env.VAPID_PRIVATE_KEY&&process.env.VAPID_SUBJECT);}
+function getPush(){const webpush=require("web-push");webpush.setVapidDetails(process.env.VAPID_SUBJECT,process.env.VAPID_PUBLIC_KEY,process.env.VAPID_PRIVATE_KEY);return webpush;}
+async function pushOwnerOnMessage(config,message,userId){
+ if(!pushConfigured()||userId===OWNER_PUSH_ID||!message?.id)return;
+ try{
+  const rows=await supa(config,"/rest/v1/chat_owner_push?select=endpoint,p256dh,auth,enabled,last_active_at&owner_id=eq."+OWNER_PUSH_ID+"&enabled=eq.true&limit=5",{},true);
+  if(!rows.ok||!Array.isArray(rows.data))return;
+  // If the owner is actively viewing chat on any registered device, do not push.
+  if(rows.data.some(r=>r.last_active_at&&Date.now()-new Date(r.last_active_at).getTime()<PUSH_ACTIVE_MS))return;
+  const webpush=getPush();const payload=JSON.stringify({kind:"sanza-owner-chat",id:String(message.id)});
+  await Promise.allSettled(rows.data.map(async r=>{
+   try{await webpush.sendNotification({endpoint:r.endpoint,keys:{p256dh:r.p256dh,auth:r.auth}},payload,{TTL:60,urgency:"normal"});}
+   catch(e){if(e.statusCode===404||e.statusCode===410)await supa(config,"/rest/v1/chat_owner_push?endpoint=eq."+encodeURIComponent(r.endpoint),{method:"DELETE"},true);}
+  }));
+ }catch(e){console.error("Owner push unavailable:",e.message)}
+}
 const ROOM_ID = "0d17bbf7-8bf1-4766-a9a0-c6658e086e8c";
 const MAX_MESSAGE_LENGTH = 500;
 const MIN_SEND_INTERVAL_MS = 2500;
@@ -553,6 +571,62 @@ module.exports = async function handler(req, res) {
 
     const admin = await isAdmin(config, user.id);
     const adminReady = admin && (user.id!=="68548953-f190-448e-87e4-3a51d84869b7" || user.aal==="aal2");
+    if (action.startsWith("owner_push_")) {
+      if(user.id!==OWNER_PUSH_ID||!adminReady)return reply(res,403,{error:"Verified owner access required."});
+      if(!pushConfigured())return reply(res,503,{error:"Push keys not configured on this preview."});
+      if(action==="owner_push_key")return reply(res,200,{publicKey:process.env.VAPID_PUBLIC_KEY});
+      const endpoint=String(body.endpoint||"");
+      if(!/^https:\/\//.test(endpoint)||endpoint.length>2048)return reply(res,400,{error:"Invalid push subscription endpoint."});
+      if(action==="owner_push_off"){
+        const deleted=await supa(config,"/rest/v1/chat_owner_push?owner_id=eq."+OWNER_PUSH_ID+"&endpoint=eq."+encodeURIComponent(endpoint),{method:"DELETE"},true);
+        return deleted.ok?reply(res,200,{enabled:false}):reply(res,503,{error:"Push database not ready."});
+      }
+      if(action==="owner_push_on"){
+        const keys=body.keys||{};
+        if(typeof keys.p256dh!=="string"||typeof keys.auth!=="string"||keys.p256dh.length>300||keys.auth.length>300)return reply(res,400,{error:"Invalid subscription keys."});
+        const saved=await supa(config,"/rest/v1/chat_owner_push?on_conflict=endpoint",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:{owner_id:OWNER_PUSH_ID,endpoint,p256dh:keys.p256dh,auth:keys.auth,enabled:true,last_active_at:new Date().toISOString()}},true);
+        return saved.ok?reply(res,200,{enabled:true}):reply(res,503,{error:"Push database not ready."});
+      }
+      if(action==="owner_push_presence"){
+        const updated=await supa(config,"/rest/v1/chat_owner_push?owner_id=eq."+OWNER_PUSH_ID+"&endpoint=eq."+encodeURIComponent(endpoint),{method:"PATCH",headers:{Prefer:"return=minimal"},body:{last_active_at:body.active===true?new Date().toISOString():null}},true);
+        return updated.ok?reply(res,200,{ok:true}):reply(res,503,{error:"Push database not ready."});
+      }
+      return reply(res,400,{error:"Unknown push action."});
+    }
+    if (action === "react") {
+      const id=typeof body.message_id==="string"?body.message_id:"";
+      const emoji=typeof body.emoji==="string"?body.emoji:"";
+      if(!/^[0-9a-f-]{36}$/i.test(id)||!["😂","❤️","🔥","👍"].includes(emoji))return reply(res,400,{error:"Invalid reaction."});
+      const found=await supa(config,"/rest/v1/chat_messages?select=id,content&room_id=eq."+ROOM_ID+"&id=eq."+encodeURIComponent(id)+"&limit=1",{},true);
+      const msg=Array.isArray(found.data)?found.data[0]:null;
+      if(!found.ok||!msg||/^\[Message (deleted|removed) by /.test(msg.content||""))return reply(res,404,{error:"Message unavailable."});
+      const existing=await supa(config,"/rest/v1/chat_message_reactions?select=emoji&message_id=eq."+encodeURIComponent(id)+"&user_id=eq."+encodeURIComponent(user.id)+"&limit=1",{},true);
+      if(!existing.ok)return reply(res,503,{error:"Reactions database is not configured yet."});
+      const current=Array.isArray(existing.data)?existing.data[0]:null;
+      const result=current?.emoji===emoji
+       ?await supa(config,"/rest/v1/chat_message_reactions?message_id=eq."+encodeURIComponent(id)+"&user_id=eq."+encodeURIComponent(user.id),{method:"DELETE"},true)
+       :await supa(config,"/rest/v1/chat_message_reactions?on_conflict=message_id,user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:{message_id:id,user_id:user.id,emoji}},true);
+      return result.ok?reply(res,200,{ok:true}):reply(res,503,{error:"Unable to save reaction."});
+    }
+    // Preview-only enhancements: service-role storage, authenticated requests, no private messaging.
+    if(action==="typing"){
+      const active=body.active===true;
+      const result=await supa(config,"/rest/v1/chat_typing?on_conflict=room_id,user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:{room_id:ROOM_ID,user_id:user.id,nickname:user.nickname||"Member",expires_at:new Date(Date.now()+(active?5500:-1000)).toISOString()}},true);
+      return result.ok?reply(res,200,{ok:true}):reply(res,503,{error:"Typing indicator requires preview database setup."});
+    }
+    if(action==="pin_message"||action==="unpin_message"){
+      if(!adminReady)return reply(res,403,{error:"Moderator access required."});
+      if(action==="unpin_message"){
+        const r=await supa(config,"/rest/v1/chat_pinned_messages?room_id=eq."+ROOM_ID,{method:"DELETE"},true);
+        return r.ok?reply(res,200,{ok:true}):reply(res,503,{error:"Pinned announcements database not ready."});
+      }
+      const id=String(body.message_id||"");if(!/^[0-9a-f-]{36}$/i.test(id))return reply(res,400,{error:"Invalid message."});
+      const found=await supa(config,"/rest/v1/chat_messages?select=id,content,user_id&room_id=eq."+ROOM_ID+"&id=eq."+encodeURIComponent(id)+"&limit=1",{},true);
+      const msg=Array.isArray(found.data)?found.data[0]:null;
+      if(!found.ok||!msg||/^\[Message (deleted|removed) by /.test(msg.content||""))return reply(res,404,{error:"Message unavailable."});
+      const r=await supa(config,"/rest/v1/chat_pinned_messages?on_conflict=room_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:{room_id:ROOM_ID,message_id:id,content:msg.content.slice(0,500),nickname:user.nickname||"Member",pinned_at:new Date().toISOString()}},true);
+      return r.ok?reply(res,200,{ok:true}):reply(res,503,{error:"Pinned announcements database not ready."});
+    }
     if (action === "whoami") return reply(res, 200, { admin:adminReady });
 
     // A heartbeat is only sent while the tab is visible. Online means seen within 75 seconds.
@@ -592,13 +666,25 @@ module.exports = async function handler(req, res) {
           for (const item of membersResult.data) names[item.user_id] = item.nickname || "Member";
         }
       }
+      // Optional preview reactions: missing migration must not break normal chat.
+      const reactionsResult=messages.length?await supa(config,"/rest/v1/chat_message_reactions?select=message_id,user_id,emoji&message_id=in.("+messages.map(m=>encodeURIComponent(m.id)).join(",")+")&limit=200",{},true):{ok:true,data:[]};
+      const reactionsByMessage={};
+      if(reactionsResult.ok&&Array.isArray(reactionsResult.data))for(const item of reactionsResult.data){
+        (reactionsByMessage[item.message_id]??=[]).push({emoji:item.emoji,mine:item.user_id===user.id});
+      }
+      const [typingResult,pinnedResult]=await Promise.all([
+        supa(config,"/rest/v1/chat_typing?select=user_id,nickname&room_id=eq."+ROOM_ID+"&expires_at=gt."+encodeURIComponent(new Date().toISOString())+"&user_id=neq."+encodeURIComponent(user.id)+"&limit=5",{},true),
+        supa(config,"/rest/v1/chat_pinned_messages?select=message_id,content,nickname,pinned_at&room_id=eq."+ROOM_ID+"&limit=1",{},true)
+      ]);
+      const typing=typingResult.ok&&Array.isArray(typingResult.data)?typingResult.data.map(t=>t.nickname).filter(Boolean):[];
+      const pinned=pinnedResult.ok&&Array.isArray(pinnedResult.data)?pinnedResult.data[0]||null:null;
       const online = onlineResult.ok && Array.isArray(onlineResult.data)
         ? onlineResult.data.map(m => m.nickname).filter(Boolean) : null;
       const emergency=await emergencyState(config);
       return reply(res, 200, { admin:adminReady, emergencyOwner:adminReady && user.id === "68548953-f190-448e-87e4-3a51d84869b7", emergency, messages: messages.map(m => ({
         id: m.id, user_id: m.user_id, nickname: names[m.user_id] || "Member",
-        content: m.content, created_at: m.created_at
-      })), online });
+        content: m.content, created_at: m.created_at, reactions:reactionsByMessage[m.id]||[]
+      })), online, typing, pinned });
     }
 
     if (action === "send") {
@@ -653,7 +739,9 @@ module.exports = async function handler(req, res) {
         body: { room_id: ROOM_ID, user_id: user.id, content: finalText, created_at: new Date().toISOString() }
       }, true);
       if (!inserted.ok) return reply(res, 502, { error: "Your message couldn't be sent. Please try again." });
-      return reply(res, 201, { message: Array.isArray(inserted.data) ? inserted.data[0] : null });
+      const newMessage=Array.isArray(inserted.data)?inserted.data[0]:null;
+      await pushOwnerOnMessage(config,newMessage,user.id);
+      return reply(res, 201, { message: newMessage });
     }
 
     if (action === "delete_own_message") {

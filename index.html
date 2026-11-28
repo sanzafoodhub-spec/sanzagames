@@ -354,6 +354,9 @@ header{background:rgba(9,10,13,.92);border-bottom-color:#343747}
 footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 @media(max-width:720px){.wrap{width:min(calc(100% - 28px),560px)}.nav{gap:8px}.brand{gap:7px;letter-spacing:.6px}.navlinks{gap:6px}.navlinks a{padding:9px 10px;min-height:40px}.hero{padding-top:28px}.hero .kicker{font-size:10px;padding:8px 11px}.hero .hero-actions .btn{flex:1 1 150px}.section-head{margin-bottom:16px}.mascot-stage{padding:17px;border-radius:22px}.game{box-shadow:0 10px 26px #0003}.hub-card{border-radius:18px}.social{padding-top:32px}}
 @media(prefers-reduced-motion:reduce){.game-icon,.game-icon:after{animation:none!important}.game:hover,.btn:hover,.social-links a:hover{transform:none!important}}
+
+.weather-widget{flex-wrap:wrap}.weather-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.weather-controls button{border:1px solid #51442c;border-radius:7px;background:#1b180f;color:#f5d77c;font:700 10px system-ui;padding:5px 7px;cursor:pointer}.weather-controls form{display:flex;gap:5px;align-items:center}.weather-controls form[hidden]{display:none}.weather-controls input{width:130px;min-width:0;padding:5px 7px;border:1px solid #51442c;border-radius:7px;background:#101018;color:#fff;font-size:12px}.weather-controls input:focus{outline:2px solid #f5d77c}
+@media(max-width:600px){.weather-widget{gap:5px}.weather-controls{width:100%}.weather-main{gap:5px}.weather-status{font-size:9px}.weather-controls button{font-size:9px;padding:4px 6px}.weather-controls input{width:110px}.topbar{align-items:flex-start}}
 </style>
 <style>@media(max-width:720px){.navlinks a[href="tiktok-ideas.html"]{display:inline-flex!important}}</style>
 
@@ -368,6 +371,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   @keyframes sanzaHungryGlow{0%,100%{box-shadow:0 7px 24px #0009,0 0 0 1px #ffd34d22}50%{box-shadow:0 8px 27px #0009,0 0 0 5px #ffd34d44}}
   @media(max-width:420px){.sanza-hungry-float{min-height:46px;padding:10px 13px;font-size:12px;gap:6px}}
   @media(prefers-reduced-motion:reduce){.sanza-hungry-float.sanza-hungry-nudge{animation:none}}
+
 </style>
 <link rel="stylesheet" href="/sanza-magic.css">
 <style>/* YupBro Design B — preview-only clean companion interface */
@@ -604,9 +608,10 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
   <div class="weather-widget" id="weather-widget" aria-live="polite">
     <span class="weather-symbol" id="weather-symbol" aria-hidden="true">🌦️</span>
     <div>
-      <div class="weather-main"><span class="weather-location">Lucan, Dublin</span><span class="weather-temp" id="weather-temp">--°C</span><span class="weather-condition" id="weather-condition">Checking weather…</span></div>
+      <div class="weather-main"><span class="weather-location" id="weather-location">Lucan, Dublin</span><span class="weather-temp" id="weather-temp">--°C</span><span class="weather-condition" id="weather-condition">Checking weather…</span></div>
       <div class="weather-status" id="weather-status">Live local weather</div>
     </div>
+    <div class="weather-controls"><button type="button" id="weather-local" title="Show weather near me">📍 My location</button><button type="button" id="weather-city-toggle" aria-expanded="false" aria-controls="weather-city-form">Change city</button><form id="weather-city-form" hidden><input id="weather-city-input" type="search" placeholder="City, country" aria-label="City and country" maxlength="90" required><button type="submit">Go</button></form></div>
   </div>
   <a class="scores-link" href="https://www.premierleague.com/en/matches" target="_blank" rel="noopener noreferrer">⚽ PREMIER LEAGUE SCORES ↗</a>
 </div>
@@ -634,7 +639,9 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
   <a class="shortcut shortcut-ideas" href="tiktok-ideas.html"><span aria-hidden="true">💡</span><span><strong>Idea Zone</strong><small>Share your SanZa ideas</small></span><b aria-hidden="true">↗</b></a>
   <a class="shortcut shortcut-food" href="https://www.sanzafood.ie/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🍔</span><span><strong>Food Hub</strong><small>Menu and ordering</small></span><b aria-hidden="true">↗</b></a>
 </nav>
+<div class="explore-compact-promo" aria-label="SanZa highlights"><a href="https://mypamperme.com/" target="_blank" rel="noopener noreferrer">🎂 <strong>Birthday Parties</strong><span>Explore party bookings ↗</span></a><a href="#everything-sanza">✉️ <strong>SanZa Newsletter</strong><span>Updates &amp; offers ↓</span></a></div>
 <main id="sanza-explore">
+<details class="explore-fold" ><summary>👋 Welcome & quick start <span class="fold-hint">Tap to expand</span></summary>
 <section class="hero reveal">
   <div class="kicker"><span class="pulse"></span> WELCOME TO THE SANZA FAMILY</div>
   <h1>HOWAYA, YA<br><span class="hero-title">ABSOLUTE LEGEND?! 😂</span></h1>
@@ -645,9 +652,11 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
 
 
 
+</details>
+<details class="explore-fold" open><summary>🎮 Play SanZa Games <span class="fold-hint">Tap to hide</span></summary>
 <section class="section" id="games">
   <div class="section-head"><div><div class="eyebrow">THE ARCADE</div><h2>Choose your next adventure</h2></div><p>Original SanZa characters, quick challenges and plenty of chaos. Tap a game to start; some adventures open on their own game website.</p></div>
-  <div class="games">
+  <div class="games" aria-label="SanZa arcade games">
     <article class="game"><div class="game-top"><div class="game-icon">🏃</div><span class="game-number">GAME 01</span></div><span class="label">RUN · DODGE · COLLECT</span><h3>SANZA RUN</h3><p>Dash through the streets, dodge obstacles and collect drops and brownies. Keep moving and chase your best run!</p><a class="btn" href="https://sanza-drop-challenge.floot.app/" target="_blank" rel="noopener noreferrer">▶ PLAY SANZA RUN ↗</a></article>
     <article class="game"><div class="game-top"><div class="game-icon">🛴</div><span class="game-number">GAME 02</span></div><span class="label">RIDE · DELIVER · COLLECT</span><h3>YUPBRO SCOOTY</h3><p>Jump on the scooter and cruise through a Dublin-inspired adventure. Avoid obstacles, grab brownies and keep Yupbro rolling!</p><a class="btn" href="https://yupbro-scooty.floot.app/" target="_blank" rel="noopener noreferrer">🛴 PLAY YUPBRO SCOOTY ↗</a></article>
     <article class="game"><div class="game-top"><div class="game-icon">🍫</div><span class="game-number">GAME 06</span></div><span class="label">DODGE · JUMP · COLLECT</span><h3>YUPBRO’S BROWNIE RUN</h3><p>Ride your own mini-game from Finglas to Ballymun! Dodge road chaos, collect 50 brownies and keep your three lives safe.</p><a class="btn" href="yupbro-mini-game.html">🍫 PLAY BROWNIE RUN</a></article>
@@ -659,6 +668,8 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
 </section>
 <div class="mascot-canvas-wrap"><canvas id="yupbro-3d-canvas" aria-label="Animated 3D cartoon scooter rider"></canvas><div class="yupbro-speech" id="yupbro-speech" aria-live="polite">Tap Yupbro for a laugh!</div><div class="yupbro-status"><span id="yupbro-mood" data-mood="chill">CHILL MODE 😌</span><span id="yupbro-taps">YUPBRO TAPS: 0</span></div><button class="yupbro-tap" id="yupbro-tap" type="button">👋 TAP YUPBRO</button><span class="mascot-hint">LIVE 3D · TAP TO INTERACT</span></div>
 
+</details>
+<details class="explore-fold" ><summary>📚 SanZa Grinds & learning <span class="fold-hint">Tap to expand</span></summary>
 <section class="section education-section" id="education">
   <div class="education-shell">
     <div class="education-copy">
@@ -677,6 +688,8 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
     </div>
   </div>
 </section>
+</details>
+<details class="explore-fold" ><summary>🍔 Food, parties & more <span class="fold-hint">Tap to expand</span></summary>
 <section class="section" id="sanza-hub">
   <div class="section-head"><div><div class="eyebrow">ONE FAMILY · ONE SANZA</div><h2>There's more to the hub</h2></div><p>Gaming is just one part of the SanZa universe. Explore food, learning support and celebrations through the links below.</p></div>
   <div class="hub-grid">
@@ -685,6 +698,8 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
     <article class="hub-card party-card"><div class="emoji">🎀</div><h3>Celebrate in style</h3><p>Planning a girls' birthday party in Dublin? Explore the birthday-party booking option and make her day special.</p><a class="btn" href="https://mypamperme.com/" target="_blank" rel="noopener noreferrer">🎂 PARTY DETAILS ↗</a></article>
   </div>
 </section>
+</details>
+<details class="explore-fold" ><summary>📖 About SanZa & game tips <span class="fold-hint">Tap to expand</span></summary>
 <section class="info-panel" id="about-sanza-games">
   <div class="eyebrow">MEET THE SANZA UNIVERSE</div><h2>More than just a game 🎮</h2>
   <p>SanZa Games is a family entertainment project inspired by the SanZa community in Dublin. Explore browser-based games, meet memorable characters and discover different challenges across the SanZa universe. SanZa Run is about timing and collecting; Yupbro Scooty brings a scooter adventure; SanZa Smash adds cartoon-style smashing and cookie-themed chaos; Cat in the Hat brings a dodge-and-attack challenge; and Funny Keys is all about playful sounds.</p>
@@ -697,8 +712,12 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
   </div>
   <p>Want more beginner information? <a href="game-guide.html" style="color:var(--gold);font-weight:800">Read the full SanZa Games guide →</a></p>
 </section>
+</details>
+<details class="explore-fold" ><summary>🎬 Watch SanZa Videos <span class="fold-hint">Tap to expand</span></summary>
 <section class="video-banner"><div><div class="eyebrow">WATCH · DISCOVER · LAUGH</div><h2>🎬 SanZa Videos</h2><p>Find funny clips and explore videos from the SanZa universe.</p></div><a class="btn" href="videos.html">WATCH VIDEOS ▶</a></section>
 
+</details>
+<details class="explore-fold" ><summary>✉️ SanZa Newsletter <span class="fold-hint">Tap to expand</span></summary>
 <section class="newsletter" id="everything-sanza" aria-labelledby="newsletter-title">
   <div class="eyebrow">THE SANZA GOOD-STUFF CLUB ✨</div>
   <h2 id="newsletter-title">Everything SanZa. <span class="gold">Straight to your inbox.</span></h2>
@@ -707,6 +726,7 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
   <small>Sign up for SanZa Games updates, new games, food news and offers. You can unsubscribe at any time. See our <a href="privacy.html" style="color:var(--gold);text-decoration:underline">Privacy Policy</a>.</small>
 </section>
 
+</details>
 <section class="social">
   <h2>Stay connected, <span class="gold">Sanzations!</span></h2><p>Follow SanZa for games, food, fun and new offers.</p>
   <div class="social-links">
@@ -737,36 +757,59 @@ document.querySelectorAll('a[href^="#"]').forEach(function(link){link.addEventLi
   items.forEach(function(item){observer.observe(item);});
 })();
 
-// Lightweight live weather for Lucan, using Open-Meteo (no API key required).
+// Free Open-Meteo weather with optional device location and manual city search.
 (function(){
-  var url='https://api.open-meteo.com/v1/forecast?latitude=53.357&longitude=-6.448&current=temperature_2m,weather_code,is_day&timezone=Europe%2FDublin';
-  var temp=document.getElementById('weather-temp'),condition=document.getElementById('weather-condition'),symbol=document.getElementById('weather-symbol'),status=document.getElementById('weather-status');
+  var fallback={name:'Lucan, Dublin',lat:53.357,lon:-6.448};
+  var selected=fallback;
+  var temp=document.getElementById('weather-temp'),condition=document.getElementById('weather-condition'),symbol=document.getElementById('weather-symbol'),status=document.getElementById('weather-status'),label=document.getElementById('weather-location');
+  var cityForm=document.getElementById('weather-city-form'),cityInput=document.getElementById('weather-city-input'),toggle=document.getElementById('weather-city-toggle'),locate=document.getElementById('weather-local');
+  try{var saved=JSON.parse(localStorage.getItem('sanza-weather-city')||'null');if(saved&&typeof saved.name==='string'&&Number.isFinite(saved.lat)&&Number.isFinite(saved.lon))selected=saved;}catch(e){}
   function describe(code,day){
     if(code===0)return [day?'☀️':'🌙','Clear'];
     if(code===1)return [day?'🌤️':'🌙','Mostly clear'];
     if(code===2)return ['⛅','Partly cloudy'];
     if(code===3)return ['☁️','Cloudy'];
     if(code===45||code===48)return ['🌫️','Fog'];
-    if(code===51||code===53||code===55)return ['🌦️','Drizzle'];
-    if(code===56||code===57)return ['🌧️','Freezing drizzle'];
-    if(code===61||code===63||code===65)return ['🌧️','Rain'];
-    if(code===66||code===67)return ['🌧️','Freezing rain'];
-    if(code===71||code===73||code===75||code===77)return ['🌨️','Snow'];
-    if(code===80||code===81||code===82)return ['🌧️','Rain showers'];
-    if(code===85||code===86)return ['🌨️','Snow showers'];
-    if(code===95||code===96||code===99)return ['⛈️','Thunderstorm'];
+    if([51,53,55].includes(code))return ['🌦️','Drizzle'];
+    if([56,57,61,63,65,66,67,80,81,82].includes(code))return ['🌧️','Rain'];
+    if([71,73,75,77,85,86].includes(code))return ['🌨️','Snow'];
+    if([95,96,99].includes(code))return ['⛈️','Thunderstorm'];
     return ['🌦️','Local weather'];
   }
+  var sequence=0;
   function load(){
-    fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Weather unavailable');return r.json()}).then(function(data){
-      var current=data.current;if(!current)throw new Error('No current weather');
-      var d=describe(current.weather_code,current.is_day===1);
-      temp.textContent=Math.round(current.temperature_2m)+'°C';condition.textContent=d[1];symbol.textContent=d[0];
-      status.textContent='Lucan local weather · Updated '+new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Dublin'});
-    }).catch(function(){condition.textContent='Weather unavailable';status.textContent='Tap to try again';});
+    var request=++sequence,city=selected;
+    label.textContent=city.name;condition.textContent='Checking weather…';
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(city.lat)+'&longitude='+encodeURIComponent(city.lon)+'&current=temperature_2m,weather_code,is_day&timezone=auto';
+    fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Weather unavailable');return r.json()}).then(function(data){
+      if(request!==sequence)return;
+      if(!data.current)throw Error('No current weather');
+      var d=describe(data.current.weather_code,data.current.is_day===1);
+      temp.textContent=Math.round(data.current.temperature_2m)+'°C';condition.textContent=d[1];symbol.textContent=d[0];
+      status.textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    }).catch(function(){if(request!==sequence)return;condition.textContent='Weather unavailable';status.textContent='Try again shortly';});
   }
+  function choose(city){selected=city;try{localStorage.setItem('sanza-weather-city',JSON.stringify(city));}catch(e){}load();}
+  toggle.addEventListener('click',function(){cityForm.hidden=!cityForm.hidden;toggle.setAttribute('aria-expanded',String(!cityForm.hidden));if(!cityForm.hidden)cityInput.focus();});
+  cityForm.addEventListener('submit',function(e){
+    e.preventDefault();var q=cityInput.value.trim();if(!q)return;
+    status.textContent='Finding city…';
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=5&language=en&format=json').then(function(r){if(!r.ok)throw Error('Search unavailable');return r.json()}).then(function(data){
+      var results=data.results||[];if(!results.length){status.textContent='City not found. Try city name only.';return;}
+      var parts=q.split(',').map(function(x){return x.trim().toLowerCase()});
+      var match=results.find(function(x){return parts.length>1&&x.country&&x.country.toLowerCase().includes(parts[1]);})||results[0];
+      choose({name:match.name+', '+match.country,lat:match.latitude,lon:match.longitude});cityForm.hidden=true;toggle.setAttribute('aria-expanded','false');
+    }).catch(function(){status.textContent='City search unavailable. Try again.';});
+  });
+  locate.addEventListener('click',function(){
+    if(!navigator.geolocation){status.textContent='Location not supported. Choose a city.';return;}
+    status.textContent='Waiting for location permission…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lon=pos.coords.longitude;
+      choose({name:'My location',lat:lat,lon:lon});
+    },function(){status.textContent='Location unavailable. Choose a city instead.';},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+  });
   load();window.setInterval(load,15*60*1000);
-  document.getElementById('weather-widget').addEventListener('click',load);
 })();
 </script>
 
@@ -859,7 +902,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   rod(leg1,goldTrim,[-.145,-.04,.07],[-.18,-.61,.07],.013);
   cylinder(leg1,hoodieShade,[-.055,-.63,.02],.13,.13,.075);
   sphere(leg1,sole,[-.01,-.735,.13],[.17,.048,.255]);
-  
+
   sphere(leg1,white,[-.01,-.675,.13],[.16,.085,.235]);
   sphere(leg1,white,[-.01,-.655,.025],[.135,.075,.12]);
   box(leg1,hoodieShade,[-.01,-.615,.14],[.11,.018,.13]);
@@ -869,7 +912,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   rod(leg2,goldTrim,[.145,-.04,.07],[.18,-.61,.07],.013);
   cylinder(leg2,hoodieShade,[.055,-.63,.02],.13,.13,.075);
   sphere(leg2,sole,[.09,-.735,.13],[.17,.048,.255]);
-  
+
   sphere(leg2,white,[.09,-.675,.13],[.16,.085,.235]);
   sphere(leg2,white,[.09,-.655,.025],[.135,.075,.12]);
   box(leg2,hoodieShade,[.09,-.615,.14],[.11,.018,.13]);
@@ -1666,6 +1709,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 </script>
 
 <script src="/sanza-magic.js" defer></script>
+
 <script>
 /* Design B controls are isolated to the welcome screen. */
 (()=>{const gate=document.getElementById('welcome-gate');const full=document.getElementById('yupbro-b-full');const more=document.getElementById('yupbro-b-more');if(!gate||!full||!more)return;
@@ -1674,8 +1718,49 @@ document.getElementById('yupbro-b-mic')?.addEventListener('click',()=>document.d
 more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-more');more.setAttribute('aria-expanded',String(active));more.textContent=active?'✕ Fewer reactions':'✨ More reactions';});
 })();
 </script>
+
+<script>
+// Open the relevant expandable panel when a shortcut or deep link targets it.
+(function(){function reveal(hash){if(!hash||hash.length<2)return;let el;try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch(e){return}if(!el)return;let parent=el.closest('details.explore-fold');if(parent)parent.open=true;}document.addEventListener('click',function(e){const a=e.target.closest('a[href^="#"]');if(a)reveal(a.getAttribute('href'));});window.addEventListener('hashchange',()=>reveal(location.hash));reveal(location.hash);})();
+</script>
 <script id="sanza-seasonal-countdown">
-(()=>{const gate=document.getElementById('welcome-gate');if(!gate)return;const panel=document.createElement('div');panel.id='sanza-seasonal-banner';panel.setAttribute('role','status');panel.style.cssText='box-sizing:border-box;width:100%;max-width:100%;text-align:center;color:#ffe9a3;font-weight:900;padding:10px 8px;font-size:clamp(14px,4vw,19px);line-height:1.25;background:linear-gradient(110deg,#790d20,#b51e35,#790d20);border:1px solid #e9bf58;border-radius:12px;margin:0 0 8px;box-shadow:0 3px 12px #0004;flex-shrink:0';const inner=gate.querySelector('.welcome-inner');if(!inner)return;inner.prepend(panel);function refresh(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=k=>parts.find(p=>p.type===k).value;const day=get('year')+'-'+get('month')+'-'+get('day');const days=Math.round((Date.UTC(2026,11,25)-Date.UTC(+get('year'),+get('month')-1,+get('day')))/86400000);panel.hidden=day<'2026-11-28'||day>'2026-12-27';panel.textContent=day>='2026-12-24'?'🎄 Happy Christmas From SanZa Food Hub! 🎄':'🎅 '+days+' days until Christmas!';if(day==='2026-12-24')panel.textContent+=' • 1 day to go!';}refresh();setInterval(refresh,60000);})();
+(() => {
+  const host = document.querySelector('#welcome-gate .welcome-inner');
+  if (!host) return;
+  const panel = document.createElement('div');
+  panel.id = 'sanza-seasonal-banner';
+  panel.className = 'sanza-xmas-greeting';
+  panel.setAttribute('role', 'status');
+  host.prepend(panel);
+
+  const irelandDate = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Dublin', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const christmas = Date.UTC(2026, 11, 25);
+
+  function refresh() {
+    const now = new Date();
+    const parts = irelandDate.formatToParts(now);
+    const part = type => parts.find(entry => entry.type === type).value;
+    const day = [part('year'), part('month'), part('day')].join('-');
+    panel.hidden = day < '2026-11-28' || day > '2026-12-27';
+    if (panel.hidden) return;
+
+    if (day >= '2026-12-24') {
+      panel.textContent = '🎄 Happy Christmas From SanZa Food Hub! 🎄';
+      if (day === '2026-12-24') panel.textContent += ' • 1 day to go!';
+      return;
+    }
+
+    const minutes = Math.floor(Math.max(0, christmas - now.getTime()) / 60000);
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor(minutes % 1440 / 60);
+    panel.textContent = '🎅 ' + days + ' days · ' + hours + ' hours · ' + minutes % 60 + ' mins until Christmas! 🎄';
+  }
+
+  refresh();
+  setInterval(refresh, 60000);
+})();
 </script>
 </body>
 </html>
