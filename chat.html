@@ -220,6 +220,9 @@ body:not(.chat-immersive) .join-panel label{margin:6px 0!important}
 .sanza-reactions{display:inline-flex;flex-wrap:wrap;gap:2px;vertical-align:middle;margin:3px 0}.sanza-reactions button{margin:1px!important;white-space:nowrap}.msg{line-height:1.5}.msg .message-action{vertical-align:middle}
 .sanza-mod-menu{display:inline-block;position:relative;vertical-align:middle;margin:4px 2px}.sanza-mod-menu>summary{cursor:pointer;list-style:none;display:inline-block;border:1px solid #596174;border-radius:18px;padding:5px 10px;background:#333848;color:#f5f5fa;font-size:12px;font-weight:650}.sanza-mod-menu>summary::-webkit-details-marker{display:none}.sanza-mod-menu[open]{display:block}.sanza-mod-actions{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 3px}.sanza-mod-actions button{margin:0!important;padding:7px 10px;font-size:12px;min-height:34px}
 @media(max-width:600px){.msg{max-width:96%;padding:9px 11px}.sanza-reactions{max-width:100%}.sanza-mod-menu>summary{padding:5px 9px}}
+
+/* Keep message text legible on dark bubbles in either theme. */
+#messages .msg .sanza-message-text { color: #f5f5f5 !important; }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
@@ -425,7 +428,7 @@ async function heartbeat(){if(!session||document.hidden||Date.now()-lastPresence
 function systemEvent(message){const row=document.createElement("div");row.textContent=message;$("eventFeed").append(row);while($("eventFeed").children.length>8)$("eventFeed").firstChild.remove()}function setReply(m){replyTo=m&&m.content&&!m.content.startsWith("[Message ")?{id:m.id,nickname:m.nickname,content:m.content}:null;const panel=$("replyPreview");panel.hidden=!replyTo;panel.style.display=replyTo?"flex":"none";$("replyText").textContent=replyTo?"↪ Replying to "+replyTo.nickname+": "+replyTo.content.slice(0,85):"";if(replyTo)input.focus()}
 $("cancelReply").addEventListener("click",()=>setReply(null));
 function show(items){const key=JSON.stringify([items.map(m=>[m.id,m.content,m.reactions]),blocked]);if(key===renderKey)return;renderKey=key;messages.replaceChildren();if(!items.length){const row=document.createElement("div");row.className="msg system";row.textContent="Fresh chat screen! New messages will appear here. Earlier messages remain stored for moderation.";messages.append(row)}
-for(const m of items){if(blocked.includes(m.nickname.toLowerCase()))continue;const row=document.createElement("div");row.className="msg";const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});const nick=document.createElement("span");nick.className="nick";nick.textContent=(isModerator&&m.user_id===me?.id?"👑 ":"")+m.nickname;const body=document.createElement("span");body.textContent=m.content;if(["🍪😎","🔥👑","😂💛","🙌🎉","😎🛵","🍫🤎","🔥🍪","🥞💥"].includes(m.content.trim())){body.className="sticker-message";row.classList.add("sticker-bubble")}row.append(time,nick,body);
+for(const m of items){if(blocked.includes(m.nickname.toLowerCase()))continue;const row=document.createElement("div");row.className="msg";const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});const nick=document.createElement("span");nick.className="nick";nick.textContent=(isModerator&&m.user_id===me?.id?"👑 ":"")+m.nickname;const body=document.createElement("span");body.classList.add("sanza-message-text");body.textContent=m.content;if(["🍪😎","🔥👑","😂💛","🙌🎉","😎🛵","🍫🤎","🔥🍪","🥞💥"].includes(m.content.trim())){body.classList.add("sticker-message");row.classList.add("sticker-bubble")}row.append(time,nick,body);
  // Swipe horizontally to reply; avoid intercepting vertical scrolling.
  let touchStartX=0,touchStartY=0;
  row.addEventListener("touchstart",e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});
@@ -527,7 +530,7 @@ async function sendMessage(){
  pending.style.opacity="0.65";
  const stamp=document.createElement("span");stamp.className="time";stamp.textContent="Sending… ";
  const nick=document.createElement("span");nick.className="nick";nick.textContent=me.nickname;
- const body=document.createElement("span");body.textContent=content;if(["🍪😎","🔥👑","😂💛","🙌🎉","😎🛵","🍫🤎","🔥🍪","🥞💥"].includes(content)){body.className="sticker-message";pending.classList.add("sticker-bubble")}
+ const body=document.createElement("span");body.classList.add("sanza-message-text");body.textContent=content;if(["🍪😎","🔥👑","😂💛","🙌🎉","😎🛵","🍫🤎","🔥🍪","🥞💥"].includes(content)){body.classList.add("sticker-message");pending.classList.add("sticker-bubble")}
  pending.append(stamp,nick,body);messages.append(pending);messages.scrollTop=messages.scrollHeight;
  input.value="";
  try{
