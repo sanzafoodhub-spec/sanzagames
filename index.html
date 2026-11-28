@@ -372,7 +372,9 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   @media(max-width:420px){.sanza-hungry-float{min-height:46px;padding:10px 13px;font-size:12px;gap:6px}}
   @media(prefers-reduced-motion:reduce){.sanza-hungry-float.sanza-hungry-nudge{animation:none}}
 
-/* YupBro Design B — preview-only clean companion interface */
+</style>
+<link rel="stylesheet" href="/sanza-magic.css">
+<style>/* YupBro Design B — preview-only clean companion interface */
 .welcome-gate.yupbro-b{background:#f5f7fa;color:#192331;padding:12px}
 .yupbro-b .welcome-inner{width:min(750px,100%);background:#fff;color:#192331;border:1px solid #e5e9f0;border-radius:24px;box-shadow:0 12px 45px #26354b12;padding:clamp(14px,3vw,26px);overflow:visible}
 .yupbro-b .welcome-inner:before{display:none}
@@ -480,7 +482,7 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
 }
 
 /* SanZa kiosk photo behind the LIVE interactive Three.js YupBro; preview only. */
-#welcome-gate.yupbro-b .mascot-canvas-wrap{background-image:linear-gradient(180deg,rgba(8,18,29,.08),rgba(8,18,29,.24)),url("data:image/webp;base64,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")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#welcome-gate.yupbro-b .mascot-canvas-wrap{background-image:linear-gradient(180deg,rgba(8,18,29,.02),rgba(8,18,29,.12)),url("data:image/webp;base64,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")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important}
 #welcome-gate.yupbro-b .mascot-canvas-wrap canvas{background:transparent!important}
 
 /* Explore SanZa 4.0: compact, legible, responsive navigation and arcade. */
@@ -580,9 +582,14 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
  #sanza-explore{padding-bottom:95px!important}
 }
 @media(prefers-reduced-motion:reduce){#sanza-explore .explore-fold,#sanza-explore .explore-fold>summary,#sanza-explore .explore-fold>summary:after{transition:none!important}}
+</style><style>
+#welcome-gate.yupbro-b .welcome-character-slot .yupbro-speech{top:10px!important;bottom:auto!important;background:#101b29e8!important;border-color:#e9c76b!important}
+#welcome-gate.yupbro-b .welcome-character-slot>.yupbro-reaction-controls button,#welcome-gate.yupbro-b .yupbro-b-actions button{background:linear-gradient(165deg,#ffe5a0,#d6a73f)!important;color:#211a10!important;border:1px solid #ffe3a0!important;box-shadow:0 3px 0 #8c6221!important;text-shadow:none!important;opacity:1!important}
 </style>
-<link rel="stylesheet" href="/sanza-magic.css">
-</head>
+<style>
+#welcome-gate.yupbro-b .mascot-canvas-wrap{background-size:100% 100%!important;background-position:center!important}
+</style>
+<style>.yupbro-b.yupbro-b-more .welcome-character-slot .yupbro-reaction-controls button:nth-child(1),.yupbro-b.yupbro-b-more .welcome-character-slot .yupbro-reaction-controls button:nth-child(4){display:inline-block}</style></head>
 <body class="welcome-active">
 
 <div class="welcome-gate yupbro-b" id="welcome-gate" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -826,7 +833,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  let renderer,scene,camera,mascot,fallPivot,wheelA,wheelB,handle,head,arms=[],raf=0,observer;
  try{
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.4));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.75,Math.sqrt(3500000/Math.max(1,wrap.clientWidth*wrap.clientHeight))));
   renderer.setSize(wrap.clientWidth,wrap.clientHeight,false);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -841,7 +848,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const rim=new THREE.PointLight(0x42dfff,18,12);rim.position.set(-4,3,2);scene.add(rim);
   const pink=new THREE.PointLight(0xff5ab8,10,10);pink.position.set(4,1,-2);scene.add(pink);
   // Premium mobile-friendly materials and stage graphics; no paid assets or heavy post-processing.
-  const mat=(color,rough=.55,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+  const mat=(color,rough=.55,metal=0)=>new THREE.MeshPhysicalMaterial({color,roughness:rough,metalness:metal,clearcoat:metal>.15?.45:.08,clearcoatRoughness:.35});
+  const studioFill=new THREE.DirectionalLight(0x99bbff,.75);studioFill.position.set(-2,2,-4);scene.add(studioFill);
   const accentLight=new THREE.PointLight(0xffd66e,5,7);accentLight.position.set(0,4,3);scene.add(accentLight);
   const floorMaterial=new THREE.MeshStandardMaterial({color:0x172333,roughness:.38,metalness:.28});
   const premiumFloor=new THREE.Mesh(new THREE.CircleGeometry(2.25,64),floorMaterial);premiumFloor.rotation.x=-Math.PI/2;premiumFloor.position.y=-.465;scene.add(premiumFloor);
@@ -852,9 +860,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const sparkles=new THREE.Group();scene.add(sparkles);
   for(let i=0;i<24;i++){const p=new THREE.Mesh(sparkleGeo,sparkleMat);const angle=i*2.399963;const radius=1.1+(i%7)*.19;p.position.set(Math.cos(angle)*radius,.25+(i%9)*.32,-1.1-(i%4)*.25);p.userData.phase=i*.8;sparkles.add(p);}
   const gold=mat('#ffd34d',.35,.3),black=mat('#171923',.6),shirt=mat('#11131a',.65),red=mat('#c52c31',.4),hairmat=mat('#e34c29',.7),skin=mat('#bd815d',.75),white=mat('#f6f3e9',.3),rubber=mat('#17191d',.8),cyan=mat('#57e9ff',.3,.25);
-  const sphere=(parent,m,pos,scale)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),m);o.position.set(...pos);o.scale.set(...scale);parent.add(o);return o};
+  const sphere=(parent,m,pos,scale)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),m);o.position.set(...pos);o.scale.set(...scale);parent.add(o);return o};
   const box=(parent,m,pos,size,round=false)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(...size),m);o.position.set(...pos);parent.add(o);return o};
-  const cylinder=(parent,m,pos,r1,r2,h,rot=[0,0,0])=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,18),m);o.position.set(...pos);o.rotation.set(...rot);parent.add(o);return o};
+  const cylinder=(parent,m,pos,r1,r2,h,rot=[0,0,0])=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,40),m);o.position.set(...pos);o.rotation.set(...rot);parent.add(o);return o};
   const rod=(parent,m,a,b,r)=>{const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=new THREE.Vector3().subVectors(end,start);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),12),m);o.position.copy(start).add(end).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());parent.add(o);return o};
   mascot=new THREE.Group();scene.add(mascot);mascot.position.y=.25;
   // Dedicated full-body pivot lets Yup Bro fall and recover without breaking the model.
@@ -879,6 +887,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   sphere(body,gold,[0,1.13,.32],[.105,.105,.025]);
   // Small embossed S mark built from a curved gold stroke.
   const badgeS=new THREE.Mesh(new THREE.TorusGeometry(.045,.012,8,18,Math.PI*1.55),goldTrim);badgeS.position.set(0,1.13,.35);badgeS.rotation.z=.3;body.add(badgeS);
+  // Premium streetwear detailing: layered shoulder seams, zipper teeth and embroidered piping.
+  for(const side of [-1,1]){
+   rod(body,hoodieShade,[side*.16,1.39,.20],[side*.35,1.23,.18],.024);
+   rod(body,goldTrim,[side*.21,1.36,.22],[side*.35,1.25,.21],.009);
+   rod(body,hoodieShade,[side*.32,1.13,.21],[side*.25,.77,.24],.019);
+  }
+  for(let j=0;j<17;j++)box(body,goldTrim,[0,.78+j*.033,.334],[.025,.009,.012]);
   // Long legs, jogger cuffs and chunky white/gold trainers.
   const leg1=new THREE.Group(),leg2=new THREE.Group();body.add(leg1,leg2);
   leg1.position.set(-.2,.66,0);leg2.position.set(.2,.66,0);
@@ -886,16 +901,28 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   rod(leg1,pants,[-.025,-.39,0],[-.055,-.68,.02],.125);
   rod(leg1,goldTrim,[-.145,-.04,.07],[-.18,-.61,.07],.013);
   cylinder(leg1,hoodieShade,[-.055,-.63,.02],.13,.13,.075);
-  sphere(leg1,sole,[-.01,-.73,.12],[.22,.105,.32]);
-  sphere(leg1,white,[-.01,-.68,.17],[.20,.075,.23]);
+  sphere(leg1,sole,[-.01,-.735,.13],[.17,.048,.255]);
+
+  sphere(leg1,white,[-.01,-.675,.13],[.16,.085,.235]);
+  sphere(leg1,white,[-.01,-.655,.025],[.135,.075,.12]);
+  box(leg1,hoodieShade,[-.01,-.615,.14],[.11,.018,.13]);
   box(leg1,goldTrim,[-.01,-.65,.28],[.13,.025,.025]);
   rod(leg2,pants,[0,0,0],[.025,-.39,0],.145);
   rod(leg2,pants,[.025,-.39,0],[.055,-.68,.02],.125);
   rod(leg2,goldTrim,[.145,-.04,.07],[.18,-.61,.07],.013);
   cylinder(leg2,hoodieShade,[.055,-.63,.02],.13,.13,.075);
-  sphere(leg2,sole,[.09,-.73,.12],[.22,.105,.32]);
-  sphere(leg2,white,[.09,-.68,.17],[.20,.075,.23]);
+  sphere(leg2,sole,[.09,-.735,.13],[.17,.048,.255]);
+
+  sphere(leg2,white,[.09,-.675,.13],[.16,.085,.235]);
+  sphere(leg2,white,[.09,-.655,.025],[.135,.075,.12]);
+  box(leg2,hoodieShade,[.09,-.615,.14],[.11,.018,.13]);
   box(leg2,goldTrim,[.09,-.65,.28],[.13,.025,.025]);
+  for(const [leg,x] of [[leg1,-.01],[leg2,.09]]){
+   const sneakerTrim=mat('#152a43',.42,.08);
+   for(let j=0;j<4;j++)rod(leg,sneakerTrim,[x-.065,-.615-j*.007,.12+j*.035],[x+.065,-.615-j*.007,.12+j*.035],.009);
+   rod(leg,goldTrim,[x-.16,-.71,.06],[x-.13,-.70,.23],.014);
+   rod(leg,goldTrim,[x+.16,-.71,.06],[x+.13,-.70,.23],.014);
+  }
   // Head and ears: intentionally stylised, friendly, expressive and not a copy of any existing mascot.
   head=new THREE.Group();head.position.set(0,1.77,.015);body.add(head);
   sphere(head,skin,[0,0,0],[.39,.43,.34]);
@@ -910,8 +937,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // Hair stays full-size outside Christmas season; tuck the top under the hat when worn.
   const hairGroup=new THREE.Group();head.add(hairGroup);
   sphere(hairGroup,hairmat,[0,.285,-.025],[.405,.245,.36]);
-  sphere(hairGroup,orange,[-.13,.39,.11],[.23,.19,.22]);
-  for(let i=0;i<7;i++)sphere(hairGroup,hairmat,[-.32+i*.105,.36+(i%3)*.055,.045],[.13,.145,.15]);
+  sphere(hairGroup,hairmat,[-.13,.39,.11],[.23,.13,.22]);
+  for(let i=0;i<7;i++)sphere(hairGroup,hairmat,[-.32+i*.105,.36+(i%3)*.055,.045],[.115,.095,.13]);
   sphere(hairGroup,hairmat,[.19,.47,-.01],[.18,.15,.18]);
   // Seasonal 3D Santa hat, displayed through 27 December 2026 (Ireland time).
   // Oversized, forward-facing Christmas hat: clear on small mobile screens.
@@ -922,17 +949,58 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const showSantaHat=irishDay>='2026-11-20'&&irishDay<='2026-12-27';
   if(showSantaHat){
    // Keep a narrow orange fringe at the sides, not a full hair cap above the band.
-   hairGroup.scale.set(1,.63,.91);hairGroup.position.y=-.055;
+   hairGroup.scale.set(.96,.57,.94);hairGroup.position.y=-.035;
    const santaRed=new THREE.MeshStandardMaterial({color:0xf31931,roughness:.55,metalness:0,emissive:0x480009,emissiveIntensity:.12});
    const santaWhite=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85,emissive:0x555555,emissiveIntensity:.12});
    const santaHat=new THREE.Group();head.add(santaHat);
    // White fluffy band above eyebrows; bright red tilted tall cone and oversized pompom.
-   sphere(santaHat,santaWhite,[0,.335,.12],[.455,.105,.38]);
-   const crown=new THREE.Mesh(new THREE.ConeGeometry(.39,.59,32),santaRed);
-   crown.position.set(-.055,.635,.045);crown.rotation.z=.28;santaHat.add(crown);
-   sphere(santaHat,santaRed,[-.22,.885,.075],[.17,.13,.17]);
-   sphere(santaHat,santaWhite,[-.35,.94,.125],[.14,.14,.14]);
+   sphere(santaHat,santaWhite,[0,.32,.04],[.42,.075,.37]);
+   const crown=new THREE.Mesh(new THREE.ConeGeometry(.36,.48,32),santaRed);
+   crown.position.set(-.055,.56,.04);crown.rotation.z=.28;santaHat.add(crown);
+   sphere(santaHat,santaRed,[-.13,.76,.04],[.085,.09,.085]);
+   sphere(santaHat,santaWhite,[-.17,.81,.04],[.105,.105,.105]);
   }
+  // Experimental realism proportions, preserving all existing animation handles.
+  head.scale.set(.64,.73,.68);head.position.y=1.69;
+  const weaveCanvas=document.createElement('canvas');weaveCanvas.width=128;weaveCanvas.height=128;
+  const wc=weaveCanvas.getContext('2d');wc.fillStyle='#888';wc.fillRect(0,0,128,128);
+  for(let y=0;y<128;y+=4){wc.fillStyle=y%8?'#777':'#999';wc.fillRect(0,y,128,1);}
+  for(let x=0;x<128;x+=4){wc.fillStyle='#929292';wc.fillRect(x,0,1,128);}
+  const weave=new THREE.CanvasTexture(weaveCanvas);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(5,5);
+  for(const m of [hoodie,hoodieShade,pants]){m.bumpMap=weave;m.bumpScale=.012;m.roughness=.86;m.clearcoat=0;m.needsUpdate=true;}
+  skin.roughness=.66;skin.clearcoat=.02;
+  for(const leg of [leg1,leg2])leg.scale.set(.83,1.27,.83);
+  scene.background=null;
+  scene.fog=null;
+  renderer.toneMappingExposure=.94;
+  key.color.set(0xffe5cc);key.intensity=2.5;fill.intensity=.65;rim.intensity=7;pink.intensity=3;
+  // Reference-inspired facial styling; no source photograph stored or transmitted.
+  hairmat.color.set('#252326');orange.color.set('#454247');
+  for(let i=0;i<22;i++){const x=-.32+i*.029;const y=.36+.075*Math.sin(i*.83);rod(hairGroup,mat(i%3===0?'#99989a':'#353438',.9),[x,y,.19],[x+.045,y+.065,.16],.007);}
+  const stubble=mat('#514747',.95);
+  for(let i=0;i<180;i++){const u=((i*73)%181)/180,v=((i*47)%179)/178;const x=(u-.5)*.53,y=-.14-v*.20;const z=.34*Math.sqrt(Math.max(.01,1-(x/.39)**2-(y/.43)**2));sphere(head,stubble,[x,y,z+.002],[.003,.004,.002]);}
+  skin.color.set('#b78c72');
+  // Concept-inspired streetwear accessories.
+  const chainMat=mat('#c6c9cf',.27,.8);
+  for(let i=0;i<23;i++){const t=Math.PI*i/22;const link=new THREE.Mesh(new THREE.TorusGeometry(.022,.005,6,12),chainMat);link.position.set(.15*Math.cos(t),1.39-.16*Math.sin(t),.29+.035*Math.sin(t));link.rotation.y=i%2?.8:-.8;body.add(link);}
+  const lens=mat('#10151b',.19,.45);
+  for(const x of [-.145,.145]){sphere(head,lens,[x,.035,.402],[.137,.086,.035]);rod(head,black,[x-.12,.11,.41],[x+.12,.11,.41],.014);}
+  rod(head,black,[-.035,.07,.42],[.035,.07,.42],.014);
+  rod(head,black,[-.26,.08,.40],[-.37,.07,.02],.012);rod(head,black,[.26,.08,.40],[.37,.07,.02],.012);
+  // Cleaner athletic silhouette: taper torso, remove toy-like cheek patches and oversized medallion.
+  for(const o of body.children){
+    if(o.material===hoodie && o.geometry?.type==='SphereGeometry' && Math.abs(o.position.y-1.02)<.01){o.scale.set(.37,.49,.235);o.position.y=1.04;}
+    if(o.material===gold && o.geometry?.type==='SphereGeometry' && Math.abs(o.position.y-1.13)<.01)o.visible=false;
+  }
+  badgeS.visible=false;
+  for(const o of head.children){
+    if(o.material===blush || (o.geometry?.type==='SphereGeometry' && Math.abs(Math.abs(o.position.x)-.235)<.005 && o.position.y<0))o.visible=false;
+    if(o.material===skin && Math.abs(o.position.x)>.35 && o.geometry?.type==='SphereGeometry')o.scale.multiplyScalar(.72);
+  }
+  // More subdued studio light and natural material contrast.
+  scene.traverse(o=>{if(o.isMesh && o.material===goldTrim){o.material.roughness=.48;o.material.metalness=.28;}});
+  renderer.toneMappingExposure=1.03;key.intensity=2.8;fill.intensity=.85;studioFill.intensity=.45;
+  for(const o of body.children){if(o.material===hoodieShade&&o.geometry?.type==='BoxGeometry'&&Math.abs(o.position.y-.82)<.02){o.scale.set(.92,.68,.55);o.position.z=.23;}}
   // Soft stage shadow, cheap transparent geometry instead of expensive real-time shadow maps.
   const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22,depthWrite:false});
   const stageShadow=new THREE.Mesh(new THREE.CircleGeometry(.83,40),shadowMat);stageShadow.rotation.x=-Math.PI/2;stageShadow.position.set(0,-.43,-.04);scene.add(stageShadow);
@@ -940,13 +1008,26 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const eyeWhites=[sphere(head,white,[-.14,.035,.303],[.112,.125,.058]),sphere(head,white,[.14,.035,.303],[.112,.125,.058])];
   const pupils=[sphere(head,dark,[-.12,.025,.353],[.049,.068,.026]),sphere(head,dark,[.16,.025,.353],[.049,.068,.026])];
   const eyeGlints=[sphere(head,white,[-.135,.055,.376],[.019,.023,.012]),sphere(head,white,[.145,.055,.376],[.019,.023,.012])];
-  const brows=[rod(head,hairmat,[-.26,.195,.31],[-.065,.215,.325],.03),rod(head,hairmat,[.065,.215,.325],[.26,.195,.31],.03)];
+  const brows=[rod(head,hairmat,[-.26,.195,.31],[-.065,.215,.325],.016),rod(head,hairmat,[.065,.215,.325],[.26,.195,.31],.016)];
+  const irisMat=mat('#79522e',.25,.05);
+  const irisRings=[sphere(head,irisMat,[-.12,.025,.372],[.033,.045,.013]),sphere(head,irisMat,[.16,.025,.372],[.033,.045,.013])];
+  const pupilCores=[sphere(head,dark,[-.12,.025,.384],[.019,.029,.008]),sphere(head,dark,[.16,.025,.384],[.019,.029,.008])];
+  const catchlights=[sphere(head,white,[-.13,.045,.394],[.010,.012,.005]),sphere(head,white,[.15,.045,.394],[.010,.012,.005])];
   // Nose and layered mouth that animates with the supplied voice clips.
   sphere(head,skin,[0,-.075,.335],[.065,.055,.055]);
-  const smile=new THREE.Mesh(new THREE.TorusGeometry(.105,.018,8,20,Math.PI),dark);smile.position.set(.02,-.16,.315);smile.rotation.z=Math.PI;head.add(smile);
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(.085,.009,8,24,Math.PI),dark);smile.position.set(.02,-.16,.315);smile.rotation.z=Math.PI;head.add(smile);
   const mouthInner=sphere(head,mat('#321017',.72),[.02,-.155,.332],[.125,.012,.034]);
   const mouthTeeth=sphere(head,white,[.02,-.13,.36],[.078,.008,.009]);
   const tongue=sphere(head,mat('#f06b83',.5),[.02,-.192,.359],[.048,.008,.01]);
+  // Sculpt the existing head geometry into a less spherical adult facial silhouette.
+  const faceMesh=head.children.find(o=>o.material===skin && o.geometry?.type==='SphereGeometry' && o.position.length()<.001);
+  if(faceMesh){const p=faceMesh.geometry.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const jaw=1-.18*Math.max(0,-y);x*=jaw;z*=1-.09*Math.max(0,-y);p.setXYZ(i,x,y,z);}p.needsUpdate=true;faceMesh.geometry.computeVertexNormals();}
+  for(const b of brows)b.scale.multiplyScalar(.65);
+  smile.scale.set(.82,.48,.75);
+  const noseMesh=head.children.find(o=>o.material===skin&&Math.abs(o.position.y+.075)<.001&&Math.abs(o.position.x)<.001);
+  if(noseMesh){noseMesh.scale.set(.047,.078,.057);noseMesh.position.y=-.055;}
+  sphere(head,skin,[0,.005,.32],[.032,.085,.034]);
+  const lipMat=mat('#926452',.82);sphere(head,lipMat,[.02,-.177,.332],[.079,.014,.014]);
   // A clearly visible chocolate brownie appears beside Yup Bro's mouth during MUNCH.
   const brownieTreat=new THREE.Group();head.add(brownieTreat);brownieTreat.position.set(.29,-.23,.43);brownieTreat.rotation.z=-.16;brownieTreat.visible=false;
   const brownieBase=mat('#6b321b',.78),icing=mat('#f3c45a',.36),sprinkle=mat('#ff5b8b',.4);
@@ -967,21 +1048,103 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   rod(arms[1],goldTrim,[.12,-.055,.09],[.20,-.39,.12],.016);
   cylinder(arms[1],goldTrim,[.08,-.47,.08],.12,.12,.055);
   sphere(arms[1],skin,[.08,-.57,.1],[.105,.11,.11]);
+  // Refine hands and streetwear with articulated-looking finger shapes and cuff seams.
+  for(const [arm,side] of [[arms[0],-1],[arms[1],1]]){
+    const palm=arm.children.find(o=>o.material===skin);if(palm)palm.scale.set(.078,.085,.064);
+    for(let f=0;f<4;f++){const x=side*.08+(f-1.5)*.033;const len=[.063,.083,.079,.058][f];sphere(arm,skin,[x,-.625-len*.30,.115],[.018,len*.77,.022]);}
+    sphere(arm,skin,[side*.025,-.575,.148],[.024,.049,.027]);
+    for(let j=0;j<4;j++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.119,.004,6,32),hoodieShade);ring.rotation.x=Math.PI/2;ring.position.set(side*.08,-.44-j*.013,.08);arm.add(ring);}
+  }
+  const seamMat=mat('#192e47',.92);
+  for(const side of [-1,1]){for(let j=0;j<3;j++){const y=.81+j*.11;rod(body,seamMat,[side*.24,y,.245],[side*.31,y+.023,.20],.004);}}
+  // Smooth sleeve silhouettes while retaining the existing dance pivots.
+  for(const [arm,side] of [[arms[0],-1],[arms[1],1]]){
+    sphere(arm,hoodie,[0,-.065,0],[.122,.115,.125]);
+    sphere(arm,hoodie,[side*.12,-.26,.02],[.121,.13,.122]);
+    for(const child of arm.children){
+      if(child.material===hoodie && child.geometry.type==='CylinderGeometry'){child.scale.x*=.91;child.scale.z*=.91;}
+      if(child.material===skin && child.geometry.type==='SphereGeometry'){child.scale.multiplyScalar(.89);}
+    }
+  }
+  const christmasMic=new THREE.Group();head.add(christmasMic);christmasMic.position.set(.10,-.48,.49);christmasMic.rotation.z=.24;christmasMic.visible=false;
+  cylinder(christmasMic,black,[0,.12,0],.055,.055,.24);sphere(christmasMic,mat('#dce4ed',.35,.7),[0,.27,0],[.095,.10,.095]);
+  for(let j=0;j<7;j++){const band=new THREE.Mesh(new THREE.TorusGeometry(.086*Math.sqrt(Math.max(.2,1-Math.pow((j-3)/4,2))),.004,6,32),black);band.rotation.x=Math.PI/2;band.position.y=.22+j*.016;christmasMic.add(band);}
+  // Concept-inspired embroidered branding and double sleeve stripes.
+  const logoCanvas=document.createElement('canvas');logoCanvas.width=512;logoCanvas.height=256;
+  const lc=logoCanvas.getContext('2d');lc.fillStyle='#eec35a';lc.font='italic bold 105px sans-serif';lc.textAlign='center';lc.fillText('SanZa',256,185);lc.font='bold 68px sans-serif';lc.fillText('♛',256,80);
+  const logoTexture=new THREE.CanvasTexture(logoCanvas);logoTexture.colorSpace=THREE.SRGBColorSpace;
+  const logoMaterial=new THREE.MeshBasicMaterial({map:logoTexture,transparent:true,depthWrite:false});
+  const chestLogo=new THREE.Mesh(new THREE.PlaneGeometry(.27,.135),logoMaterial);chestLogo.position.set(.19,1.16,.33);body.add(chestLogo);
+  for(const [arm,side] of [[arms[0],-1],[arms[1],1]]){rod(arm,goldTrim,[side*.085,-.055,.115],[side*.165,-.39,.14],.012);rod(arm,goldTrim,[side*.15,-.055,.075],[side*.22,-.39,.08],.012);}
+  const micFlag=box(christmasMic,black,[0,.15,.015],[.14,.085,.12]);const micLogo=new THREE.Mesh(new THREE.PlaneGeometry(.13,.065),logoMaterial);micLogo.position.set(0,.15,.077);christmasMic.add(micLogo);
   // A subtle gold chain and wrist details give the outfit its own SanZa finish.
-  const chain=new THREE.Mesh(new THREE.TorusGeometry(.18,.012,8,28,Math.PI),goldTrim);chain.position.set(0,1.38,.25);chain.rotation.z=Math.PI;body.add(chain);
+  const chain=new THREE.Mesh(new THREE.TorusGeometry(.18,.006,8,28,Math.PI),goldTrim);chain.position.set(0,1.38,.25);chain.rotation.z=Math.PI;body.add(chain);
+  // Continuous tailored sleeves and trousers, replacing visibly disconnected cylinder ends.
+  function tailoredTube(parent,material,points,radii){
+    const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+    const g=new THREE.TubeGeometry(curve,32,1,24,false),p=g.attributes.position;
+    for(let i=0;i<=32;i++){const t=i/32,c=curve.getPointAt(t),f=t*(radii.length-1),j=Math.min(radii.length-2,Math.floor(f)),r=THREE.MathUtils.lerp(radii[j],radii[j+1],f-j);for(let k=0;k<=24;k++){const n=i*25+k;p.setXYZ(n,c.x+(p.getX(n)-c.x)*r,c.y+(p.getY(n)-c.y)*r,c.z+(p.getZ(n)-c.z)*r);}}
+    p.needsUpdate=true;g.computeVertexNormals();parent.add(new THREE.Mesh(g,material));
+  }
+  for(const [arm,side] of [[arms[0],-1],[arms[1],1]]){
+    for(const o of arm.children)if(o.material===hoodie)o.visible=false;
+    tailoredTube(arm,hoodie,[[0,-.025,0],[side*.085,-.15,.01],[side*.12,-.26,.02],[side*.08,-.48,.08]],[.118,.126,.108,.105]);
+    for(const o of arm.children)if(o.material===goldTrim&&o.geometry?.type==='CylinderGeometry'&&o.position.y>-.42)o.visible=false;
+    for(const offset of [.025,.055])rod(arm,goldTrim,[side*.08+side*offset,-.10,.103],[side*.12+side*offset,-.26,.108],.006);
+  }
+  for(const [leg,side] of [[leg1,-1],[leg2,1]]){
+    for(const o of leg.children)if(o.material===pants)o.visible=false;
+    tailoredTube(leg,pants,[[0,.025,0],[side*.025,-.32,0],[side*.04,-.48,.01],[side*.055,-.66,.02]],[.151,.138,.116,.107]);
+  }
+  for(const o of body.children)if(o.material===chainMat)o.scale.setScalar(.72);
+  for(const o of hairGroup.children)if(o.geometry?.type==='SphereGeometry'&&o.position.y>.34)o.scale.y*=.72;
+  // Adult silhouette: broader shoulders, fitted waist, longer neck and grounded footwear.
+  head.scale.set(.59,.69,.65);head.position.y=1.76;
+  for(const o of body.children){if(o.material===hoodie&&o.geometry?.type==='SphereGeometry'&&Math.abs(o.position.y-1.04)<.02){o.scale.set(.405,.49,.255);const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)*(1+.19*y));}p.needsUpdate=true;o.geometry.computeVertexNormals();}}
+  for(const [arm,side] of [[arms[0],-1],[arms[1],1]]){
+    arm.position.set(side*.345,1.29,0);arm.scale.set(.79,1.13,.85);
+    sphere(arm,hoodie,[0,-.045,0],[.112,.12,.115]);
+    for(let j=0;j<3;j++){const y=-.29-j*.044;rod(arm,hoodieShade,[side*.10-.06,y,.096],[side*.10+.055,y-.018,.102],.006);}
+  }
+  for(const [leg,side] of [[leg1,-1],[leg2,1]]){
+    for(let j=0;j<4;j++){const y=-.40-j*.045;rod(leg,hoodieShade,[side*.035-.065,y,.105],[side*.035+.065,y-.025,.105],.007);}
+  }
+  sphere(body,pants,[0,.65,-.015],[.265,.105,.165]);
+  box(body,hoodie,[0,.70,.025],[.56,.105,.34]);
+  // Sculpted collar, understated jacket folds and realistic matte lenses.
+  for(const side of [-1,1]){
+    rod(body,hoodieShade,[side*.075,1.43,.15],[side*.18,1.34,.23],.035);
+    for(let j=0;j<2;j++){const y=.80+j*.10;rod(body,seamMat,[side*.12,y,.25],[side*.25,y+.035,.20],.004);}
+    sphere(head,skin,[side*.047,-.09,.347],[.032,.025,.025]);
+  }
+  lens.roughness=.24;lens.metalness=.15;
+  for(const x of [-.145,.145]){const glint=mat('#52616e',.35,.2);rod(head,glint,[x-.085,.075,.434],[x+.025,.085,.434],.004);}
+  key.intensity=2.2;fill.intensity=1.15;rim.intensity=3.2;pink.intensity=1.1;renderer.toneMappingExposure=1.08;
   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.3,48),new THREE.MeshBasicMaterial({color:0x102b33,transparent:true,opacity:.48}));floor.rotation.x=-Math.PI/2;floor.position.set(0,.04,0);scene.add(floor);
   // Visible 3D scooter prop for Yup Bro's SCOOTY reaction.
   const scootyRig=new THREE.Group();mascot.add(scootyRig);scootyRig.position.set(0,0,.02);scootyRig.scale.setScalar(1.12);scootyRig.visible=false;
   const scooterMetal=mat('#c7d2dc',.28,.72),scooterRed=mat('#d52d36',.3,.35);
-  const scooterWheel=(x)=>{const w=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,10,24),rubber);w.rotation.y=Math.PI/2;w.position.set(x,.19,0);scootyRig.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.08,16),scooterMetal);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);scootyRig.add(hub);};
-  scooterWheel(-.42);scooterWheel(.42);
-  box(scootyRig,scooterRed,[0,.24,0],[.92,.09,.2]);
-  box(scootyRig,black,[0,.295,0],[.62,.025,.205]);
-  rod(scootyRig,scooterMetal,[-.38,.22,0],[-.47,.82,0],.035);
-  rod(scootyRig,black,[-.62,.82,.18],[-.32,.82,.18],.045);
-  sphere(scootyRig,gold,[-.47,.82,.18],[.065,.065,.065]);
-  box(scootyRig,black,[0,.47,-.015],[.42,.12,.24]);
-  box(scootyRig,scooterRed,[.0,.39,-.02],[.34,.045,.22]);
+  // Full-size forward-facing motor scooter, wheels aligned with the direction of travel.
+  scootyRig.scale.setScalar(1);
+  const scooterWheels=[];
+  for(const z of [-.57,.63]){
+    const wheel=new THREE.Group();wheel.position.set(0,.03,z);scootyRig.add(wheel);scooterWheels.push(wheel);
+    const tyre=new THREE.Mesh(new THREE.TorusGeometry(.24,.073,16,40),rubber);tyre.rotation.y=Math.PI/2;wheel.add(tyre);
+    cylinder(wheel,scooterMetal,[0,0,0],.15,.15,.12,[0,0,Math.PI/2]);
+    for(let j=0;j<5;j++){const a=j*Math.PI*2/5;rod(wheel,black,[.07,0,0],[.07,.14*Math.cos(a),.14*Math.sin(a)],.014);}
+  }
+  sphere(scootyRig,scooterRed,[0,.28,-.34],[.34,.32,.55]);
+  box(scootyRig,black,[0,.20,.12],[.51,.10,.73]);
+  sphere(scootyRig,black,[0,.59,-.26],[.30,.085,.39]);
+  sphere(scootyRig,scooterRed,[0,.55,.55],[.29,.43,.19]);
+  rod(scootyRig,scooterMetal,[0,.05,.63],[0,.99,.49],.055);
+  rod(scootyRig,black,[-.36,.99,.49],[.36,.99,.49],.035);
+  sphere(scootyRig,white,[0,.77,.71],[.15,.09,.045]);
+  sphere(scootyRig,red,[0,.42,-.85],[.14,.055,.025]);
+  for(const side of [-1,1]){rod(scootyRig,scooterMetal,[side*.24,.99,.49],[side*.36,1.20,.49],.015);sphere(scootyRig,black,[side*.38,1.21,.49],[.085,.045,.028]);}
+  // Dark chocolate brownie with textured crumb and separate bite portions.
+  brownieTreat.clear();const crumb=mat('#422015',.93),crust=mat('#2c120c',.82);
+  const bites=[];for(let i=0;i<3;i++){const part=new THREE.Group();part.position.x=(i-1)*.072; brownieTreat.add(part);bites.push(part);box(part,crumb,[0,0,0],[.074,.12,.15]);box(part,crust,[0,.065,0],[.074,.023,.15]);for(let j=0;j<8;j++)sphere(part,j%2?crumb:crust,[(j%3-1)*.02,-.04+(j%4)*.025,.077],[.009,.008,.005]);}
   // Floating gold particles
   const particles=new THREE.Group();scene.add(particles);
   for(let i=0;i<24;i++){const p=sphere(particles,i%3===0?cyan:gold,[(Math.random()-.5)*4,Math.random()*3.1-.2,(Math.random()-.5)*1.2],[.018,.018,.018]);p.userData.phase=Math.random()*6.28;p.userData.baseY=p.position.y}
@@ -1006,7 +1169,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    if(speech){speech.textContent=line;speech.classList.remove('is-talking');void speech.offsetWidth;speech.classList.add('is-talking');window.setTimeout(()=>speech.classList.remove('is-talking'),2200)}
    try{
     yupbroVoiceClips.forEach(a=>{a.pause();a.currentTime=0});
-    const clip=yupbroVoiceClips[nextVoiceClip%yupbroVoiceClips.length];nextVoiceClip++;
+    const available=yupbroVoiceClips.filter(a=>!a.error);if(!available.length){voiceClipUnavailable();return;}const clip=available[nextVoiceClip%available.length];nextVoiceClip++;
     setMouthTalking(true);
     const finish=()=>setMouthTalking(false);
     clip.onended=finish;clip.onerror=finish;
@@ -1028,11 +1191,24 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const danceMusic=new Audio('/Yupbro.mp3');danceMusic.preload='auto';danceMusic.loop=true;danceMusic.volume=0.7;
   function startDanceMusic(){try{danceMusic.currentTime=0;const p=danceMusic.play();if(p&&p.catch)p.catch(()=>{});}catch(_){}}
   function stopDanceMusic(){danceMusic.pause();try{danceMusic.currentTime=0;}catch(_){}}
-  function stopDance(){danceUntil=0;wrap.classList.remove('yupbro-music-dancing','yupbro-wearing-shades');stopDanceMusic();danceBtn.classList.remove('dancing');danceBtn.textContent='🕺 BOLLYWOOD DANCE';if(moodLabel&&moodLabel.textContent==='BOLLYWOOD MODE ✨'){moodLabel.textContent='CHILL MODE 😌';moodLabel.dataset.mood='chill';}}
+  function stopDance(){danceUntil=0;wrap.classList.remove('yupbro-music-dancing','yupbro-wearing-shades');stopDanceMusic();danceBtn.classList.remove('dancing');danceBtn.textContent='🕺 BOLLYWOOD DANCE';if(moodLabel&&moodLabel.textContent==='BHANGRA MODE ✨'){moodLabel.textContent='CHILL MODE 😌';moodLabel.dataset.mood='chill';}}
+  const christmasSpot=new THREE.SpotLight(0xffe4b5,0,12,.48,.65,1.4);christmasSpot.position.set(1.8,5,4);christmasSpot.target.position.set(0,1.2,0);scene.add(christmasSpot,christmasSpot.target);
+  const christmasTracks=[["🎄 Sleigh Ride","Sleigh Ride (Indian Christmas Remix).mp3"],["🎅 Rockin’ Around","Rockin' Around The Christmas Tree ( Indian Version ) - Vindaloo Singh.mp3"],["🔔 Jingle Bell","Jingle Bell - Punjabi Tadka.mp3"]];
+  const christmasAudio=new Audio();christmasAudio.preload='none';let christmasPlaying=-1,christmasToken=0;
+  const christmasPanel=document.createElement('div');christmasPanel.style.cssText='display:none;gap:5px;flex-wrap:wrap;justify-content:center;margin:4px auto;flex-shrink:0';const christmasButtons=[];
+  function christmasInSeason(){const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=k=>d.find(x=>x.type===k)?.value;const day=p('year')+'-'+p('month')+'-'+p('day');return (location.hostname.endsWith('.vercel.app') && new URLSearchParams(location.search).get('christmasTest')==='1') || (day>='2026-11-28'&&day<='2026-12-27');}
+  function stopChristmas(){christmasToken++;christmasAudio.pause();christmasPlaying=-1;christmasMic.visible=false;christmasSpot.intensity=0;setMouthTalking(false);christmasButtons.forEach((b,i)=>{b.textContent=christmasTracks[i][0];b.setAttribute('aria-pressed','false');});}
+  christmasTracks.forEach(([label,file],i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='background:#a71d31;color:white;border:1px solid #e5bd52;border-radius:10px;padding:8px;font-weight:800;font-size:11px;cursor:pointer';b.setAttribute('aria-pressed','false');b.addEventListener('click',async()=>{if(!christmasInSeason()||pageInactive)return;if(christmasPlaying===i){stopChristmas();return;}stopChristmas();stopMicForPageExit();pageInactive=false;reactionUntil=0;personalityUntil=0;const micButton=document.getElementById('yupbro-b-mic');if(micButton){micButton.textContent='🎤 Mic off';micButton.setAttribute('aria-pressed','false');}christmasPlaying=i;christmasMic.visible=true;setMouthTalking(true);smile.visible=true;const token=++christmasToken;christmasAudio.src='/'+encodeURIComponent(file);try{await christmasAudio.play();if(token!==christmasToken)return;christmasMic.visible=true;setMouthTalking(true);b.textContent='⏹ Stop';b.setAttribute('aria-pressed','true');if(speech)speech.textContent='MERRY CHRISTMAS, BRO! 🎄';}catch(e){if(token===christmasToken){stopChristmas();if(speech)speech.textContent='Song could not play. Try again, bro!';}}});christmasButtons.push(b);christmasPanel.appendChild(b);});
+  (mascotShell||wrap).appendChild(christmasPanel);
+  function refreshChristmas(){const active=christmasInSeason();christmasPanel.hidden=!active;christmasPanel.style.display=active?'flex':'none';if(!active&&christmasPlaying!==-1)stopChristmas();}
+  refreshChristmas();setInterval(refreshChristmas,15000);
+  christmasAudio.addEventListener('ended',stopChristmas);christmasAudio.addEventListener('error',()=>{if(christmasPlaying!==-1)stopChristmas();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&christmasPlaying!==-1)stopChristmas();});
+  document.addEventListener('pointerdown',e=>{if(christmasPlaying!==-1&&!christmasPanel.contains(e.target))stopChristmas();},true);
   // Any tap/click elsewhere on the page ends the dance immediately, including on mobile.
   document.addEventListener('pointerdown',e=>{if(danceUntil&&e.target!==danceBtn&&!danceBtn.contains(e.target))stopDance();},true);
   danceBtn.addEventListener('pointerdown',e=>e.stopPropagation());
-  danceBtn.addEventListener('click',e=>{e.stopPropagation();if(danceUntil){stopDance();return;}danceStyle=(danceStyle+1)%4;danceUntil=performance.now()+60000;wrap.classList.add('yupbro-music-dancing');startDanceMusic();danceBtn.classList.add('dancing');danceBtn.textContent='✨ DANCING — TAP TO STOP';if(speech)speech.textContent='BOLLYWOOD, BRO! WATCH THESE MOVES! 🕺';if(moodLabel){moodLabel.textContent='BOLLYWOOD MODE ✨';moodLabel.dataset.mood='hype';}});
+  danceBtn.addEventListener('click',e=>{e.stopPropagation();if(danceUntil){stopDance();return;}danceStyle=(danceStyle+1)%4;danceUntil=performance.now()+60000;wrap.classList.add('yupbro-music-dancing');startDanceMusic();danceBtn.classList.add('dancing');danceBtn.textContent='✨ DANCING — TAP TO STOP';if(speech)speech.textContent='BOLLYWOOD, BRO! WATCH THESE MOVES! 🕺';if(moodLabel){moodLabel.textContent='BHANGRA MODE ✨';moodLabel.dataset.mood='hype';}});
   // Secret dance helper: three quick pokes unlock a bonus filmi routine.
   function startSurpriseDance(style,line){
     if(danceUntil)stopDance();
@@ -1062,7 +1238,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const reactionChoices=[['🤣 LAUGH','laugh'],['🕺 DANCE','dance'],['🛵 SCOOTY','scooty'],['😱 SHOCK','shock'],['🍫 MUNCH','snack']];
   let giggleContext=null;
   function playGiggle(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;giggleContext=giggleContext||new AC();if(giggleContext.state==='suspended')giggleContext.resume();const ctx=giggleContext,base=ctx.currentTime;[0,.19,.38,.62,.82].forEach((offset,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(430+(i%2)*110,base+offset);osc.frequency.exponentialRampToValueAtTime(760+(i%2)*90,base+offset+.075);osc.frequency.exponentialRampToValueAtTime(390,base+offset+.15);gain.gain.setValueAtTime(.0001,base+offset);gain.gain.exponentialRampToValueAtTime(.12,base+offset+.025);gain.gain.exponentialRampToValueAtTime(.0001,base+offset+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start(base+offset);osc.stop(base+offset+.17);});}catch(e){}}
-  reactionChoices.forEach(([label,mode])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='border:1px solid #d6ad45;border-radius:22px;background:#171923;color:#ffd34d;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer';b.addEventListener('click',()=>{if(fallen)return;if(mode==='dance'){if(danceUntil){stopDance();reactionMode='laugh';reactionUntil=0;return;}danceStyle=(danceStyle+1)%4;danceUntil=performance.now()+60000;startDanceMusic();danceBtn.classList.add('dancing');wrap.classList.add('yupbro-music-dancing');reactionMode='dance';reactionUntil=0;if(speech)speech.textContent='BOLLYWOOD SUPERSTAR! WATCH ME GO, BRO! 🕺';if(moodLabel){moodLabel.textContent='BOLLYWOOD MODE ✨';moodLabel.dataset.mood='hype';}return;}if(danceUntil)stopDance();reactionMode=mode;reactionUntil=performance.now()+(mode==='scooty'?4600:3600);if(mode==='laugh')playGiggle();if(speech)speech.textContent=({laugh:'HAHAHAHA! AHAHA! MY BELLY HURTS! 🤣',scooty:'BRRRRR! WHEEEEE! YUP BROOOO! OUTTA MY WAYYYYY! 🛵💨',shock:'OH MY GARLIC NAAN! 😱',snack:'MUNCH MUNCH… SAVE ME A BROWNIE! 🍫'})[mode];if(moodLabel){moodLabel.textContent=label;moodLabel.dataset.mood=mode==='snack'?'snack':'hype';}});reactionPanel.appendChild(b);});
+  reactionChoices.forEach(([label,mode])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='border:1px solid #d6ad45;border-radius:22px;background:#171923;color:#ffd34d;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer';b.addEventListener('click',()=>{if(fallen)return;if(mode==='dance'){if(danceUntil){stopDance();reactionMode='laugh';reactionUntil=0;return;}danceStyle=(danceStyle+1)%4;danceUntil=performance.now()+60000;startDanceMusic();danceBtn.classList.add('dancing');wrap.classList.add('yupbro-music-dancing');reactionMode='dance';reactionUntil=0;if(speech)speech.textContent='BHANGRA TIME! BALLE BALLE, BRO! 🕺';if(moodLabel){moodLabel.textContent='BHANGRA MODE ✨';moodLabel.dataset.mood='hype';}return;}if(danceUntil)stopDance();reactionMode=mode;reactionUntil=performance.now()+(mode==='scooty'?4600:3600);if(mode==='laugh')playGiggle();if(speech)speech.textContent=({laugh:'HAHAHAHA! AHAHA! MY BELLY HURTS! 🤣',scooty:'BRRRRR! WHEEEEE! YUP BROOOO! OUTTA MY WAYYYYY! 🛵💨',shock:'OH MY GARLIC NAAN! 😱',snack:'MUNCH MUNCH… SAVE ME A BROWNIE! 🍫'})[mode];if(moodLabel){moodLabel.textContent=label;moodLabel.dataset.mood=mode==='snack'?'snack':'hype';}});reactionPanel.appendChild(b);});
   (mascotShell||wrap).appendChild(reactionPanel);
   canvas.addEventListener('pointerdown',()=>{
     if(fallen)return;
@@ -1083,6 +1259,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const SILENCE_MS=950, MIN_SEGMENT_MS=350, VOICE_THRESHOLD=.018;
   function stopMicTracks(){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;}
   function stopMicForPageExit(){
+   if(christmasPlaying!==-1)stopChristmas();
    pageInactive=true;
    const wasListening=!!micStream;stopMicTracks();
    yupbroVoiceClips.forEach(a=>{a.pause();a.currentTime=0;a.onended=null;a.onerror=null;});
@@ -1250,20 +1427,20 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // The character itself is the control surface: a poke reacts instantly; speech is detected in the background.
   canvas.addEventListener('pointerdown',function(){tapYupbro();},{passive:true});
   // Privacy: never activate the microphone automatically on page load.
-  function resize(){if(!renderer)return;const rect=wrap.getBoundingClientRect();const w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera)}
+  function resize(){if(!renderer)return;const rect=wrap.getBoundingClientRect();const w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.75,Math.sqrt(3500000/(w*h))));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera)}
   window.addEventListener('resize',resize,{passive:true});
   if('ResizeObserver' in window){const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(wrap)}
   requestAnimationFrame(resize);window.addEventListener('load',resize,{once:true});
   let visible=true;
   if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(animate);},{threshold:.05});observer.observe(wrap)}
-  function animate(now){raf=0;if(!visible)return;raf=requestAnimationFrame(animate);const t=(now-start)/1000;if(now-last<28)return;last=now;
+  function animate(now){raf=0;if(!visible)return;raf=requestAnimationFrame(animate);const t=(now-start)/1000;if(now-last<15)return;last=now;
    const rev=now<boostUntil?4.2:0,tricking=now<trickUntil,reacting=now<moodUntil,dancing=now<danceUntil,dancePhase=t*9.2,danceBeat=t*9.2,danceStyleNow=Math.max(0,danceStyle);
    if(!dancing&&danceBtn.classList.contains('dancing'))stopDance();
    const scale=1+Math.max(0,(boostUntil-now)/2600)*.1;mascot.scale.lerp(new THREE.Vector3(scale,scale,scale),.12);
    if(now>nextBlink){blinkUntil=now+145;nextBlink=now+2200+Math.random()*2600;}
-   const blink=now<blinkUntil?.12:1;eyeWhites.forEach(e=>e.scale.y=.12*blink);pupils.forEach(e=>e.scale.y=.065*blink);eyeGlints.forEach(e=>e.visible=blink>.5);
+   const blink=now<blinkUntil?.12:1;eyeWhites.forEach(e=>e.scale.y=.12*blink);pupils.forEach(e=>e.scale.y=.065*blink);eyeGlints.forEach(e=>e.visible=blink>.5);[...irisRings,...pupilCores,...catchlights].forEach(e=>e.visible=blink>.5);
    brows[0].rotation.z+=(reacting&&mood==='cheeky'?.006:0);brows[1].rotation.z+=(reacting&&mood==='cheeky'?.006:0);
-   smile.scale.set(reacting&&mood==='hype'?1.3:1,reacting&&mood==='snack'?1.15:1,1);
+   smile.scale.set(reacting&&mood==='hype'?1.15:.95,reacting&&mood==='snack'?.65:.48,.75);
    const personalityActive=now<personalityUntil;
    const reactionActive=now<reactionUntil&&!dancing&&!fallen;
    const reactionTime=(1900-(reactionUntil-now))/1900;
@@ -1306,6 +1483,57 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    if(fallen){const elapsed=now-fallPivot.userData.fallStart;const fallProgress=Math.min(1,elapsed/520);const ease=1-Math.pow(1-fallProgress,3);fallPivot.rotation.z=fallDirection*1.48*ease;fallPivot.position.x=fallDirection*.23*ease;mascot.position.y=.25-.08*ease+Math.sin(elapsed*.025)*.018;if(now>=recoverAt){const upProgress=Math.min(1,(now-recoverAt)/520);const upEase=1-Math.pow(1-upProgress,3);fallPivot.rotation.z=fallDirection*1.48*(1-upEase);fallPivot.position.x=fallDirection*.23*(1-upEase);mascot.position.y=.25-.08*(1-upEase);if(upProgress>=1){fallen=false;bonkCount=0;fallPivot.rotation.z=0;fallPivot.position.x=0;mascot.position.y=.25;if(moodLabel)moodLabel.textContent='BACK ON HIS FEET 😎';if(speech)speech.textContent='I’M BACK, BRO! 😂';}}}else{fallPivot.rotation.z=0;fallPivot.position.x=0;mascot.rotation.z=tricking?Math.sin(t*8)*.09:mascot.rotation.z*.88;}
    head.rotation.x=Math.sin(t*.9)*.025+(reacting&&mood==='cool'?.06:0);
    if(!fallen)mascot.position.y=.25+Math.sin(t*2)*.025+(tricking?Math.max(0,trickPulse)*.12:0)+(dancing?Math.abs(Math.sin(dancePhase*2))*.04:0);
+   if(christmasPlaying!==-1){const beat=christmasAudio.currentTime*2*Math.PI*[1.75,1.9,2][christmasPlaying];const sway=Math.sin(beat*.5),step=Math.sin(beat);christmasSpot.intensity=6+Math.sin(beat*.25)*1.2;arms[1].rotation.z=-1.05+.06*sway;arms[1].rotation.x=-1.65+.04*step;arms[0].rotation.z=.65+.38*Math.sin(beat*.5+.5)+.12*Math.sin(beat);arms[0].rotation.x=.24*Math.sin(beat*.5-.4);head.rotation.z=.075*sway;head.rotation.x=.045*Math.sin(beat-.4);head.rotation.y=.09*Math.sin(beat*.25);body.position.y+=.045*(1-Math.cos(beat));mascot.position.x=.075*sway;mascot.rotation.y=.15*sway;leg1.rotation.x=.20*Math.max(0,step);leg2.rotation.x=.20*Math.max(0,-step);leg1.rotation.z=.06*sway;leg2.rotation.z=.06*sway;
+   // Continuous choreography with eased transitions between four performance phrases.
+   const phrase=christmasAudio.currentTime/5.5+christmasPlaying, index=Math.floor(phrase)%4, mix=THREE.MathUtils.smoothstep(phrase%1,.72,1);
+   function dancePose(k){const p=beat*.5;switch(k%4){
+    case 0:return {x:.32*Math.sin(p*.25),turn:.32,arm:1.05+.24*Math.sin(p),reach:-.55,hip:.025*Math.sin(beat),l:.32*Math.sin(beat),r:-.32*Math.sin(beat),lean:-.09};
+    case 1:return {x:.12*Math.sin(p),turn:.12*Math.sin(p),arm:2.75+.18*Math.sin(beat),reach:-.25,hip:.075*(1-Math.cos(beat)),l:.22*Math.max(0,step),r:.22*Math.max(0,-step),lean:.06*sway};
+    case 2:return {x:.22*Math.sin(p),turn:.42*Math.sin(p),arm:1.65+.55*Math.sin(beat),reach:.35*Math.cos(beat),hip:.045*(1-Math.cos(beat)),l:.35*Math.max(0,step),r:.35*Math.max(0,-step),lean:.12*sway};
+    default:return {x:.18*Math.sin(p),turn:.65*Math.sin(p*.5),arm:.9+.65*Math.sin(p),reach:-.65+.35*Math.cos(p),hip:.035*(1-Math.cos(beat)),l:.16*Math.sin(beat),r:-.16*Math.sin(beat),lean:-.1*sway};
+   }}
+   const pa=dancePose(index),pb=dancePose(index+1),blend=k=>THREE.MathUtils.lerp(pa[k],pb[k],mix);
+   mascot.position.x=blend('x');mascot.rotation.y=blend('turn');mascot.rotation.z=blend('lean');arms[0].rotation.z=-blend('arm');arms[0].rotation.x=blend('reach');body.position.y=-.72+blend('hip');leg1.rotation.x=blend('l');leg2.rotation.x=blend('r');leg1.position.z=.10*Math.sin(beat)*(1-mix)*(index===0?1:0);leg2.position.z=-leg1.position.z;setMouthTalking(true);smile.visible=true;christmasMic.visible=true;}
+   if(christmasPlaying===-1){leg1.position.z=0;leg2.position.z=0;}
+   if(christmasPlaying!==-1){scene.updateMatrixWorld(true);const grip=arms[1].localToWorld(new THREE.Vector3(.08,-.57,.10));head.worldToLocal(grip);christmasMic.position.copy(grip);christmasMic.position.y-=.12;christmasMic.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(.02,-.15,.36).sub(christmasMic.position).normalize());}
+   // Ease abrupt pose changes across frames while preserving reaction choreography.
+   const poseEase=1-Math.exp(-12/60);
+   for(const joint of [...arms,leg1,leg2,head]){const prev=joint.userData.smoothPose;if(prev){joint.rotation.x=THREE.MathUtils.lerp(prev.x,joint.rotation.x,poseEase);joint.rotation.y=THREE.MathUtils.lerp(prev.y,joint.rotation.y,poseEase);joint.rotation.z=THREE.MathUtils.lerp(prev.z,joint.rotation.z,poseEase);}joint.userData.smoothPose={x:joint.rotation.x,y:joint.rotation.y,z:joint.rotation.z};}
+   if(reactionActive&&reactionMode==='snack'){
+    const elapsed=Math.max(0,3.6-(reactionUntil-now)/1000),cycle=elapsed%1.2,lift=Math.sin(Math.PI*Math.min(1,cycle/.85));
+    arms[1].rotation.set(-1.15-.65*lift,0,-.65-.30*lift);arms[0].rotation.set(-.12,0,.15);
+    head.rotation.x=.12*lift;scene.updateMatrixWorld(true);
+    const grip=arms[1].localToWorld(new THREE.Vector3(.08,-.61,.14));head.worldToLocal(grip);brownieTreat.position.copy(grip);brownieTreat.rotation.set(0,0,0);
+    bites.forEach((p,i)=>p.visible=i>=Math.min(2,Math.floor(elapsed/1.2)));
+    mouthInner.visible=true;mouthInner.scale.y=.015+.025*Math.abs(Math.sin(elapsed*20));smile.visible=false;
+   }else if(!isSpeaking){mouthInner.visible=false;smile.visible=true;}
+   if(reactionActive&&reactionMode==='scooty'){
+    mascot.rotation.y=.65;mascot.position.x=.25*Math.sin(t*2);mascot.rotation.z=.035*Math.sin(t*5);
+    body.position.y=-.32;body.rotation.x=.12;
+    arms[0].rotation.set(-1.1,0,.10);arms[1].rotation.set(-1.1,0,-.10);
+    leg1.rotation.set(-.70,0,-.18);leg2.rotation.set(-.70,0,.18);
+    scootyRig.rotation.y=0;scooterWheels.forEach(w=>w.rotation.x=t*9);
+   }else body.rotation.x=0;
+   // Dedicated Punjabi bhangra choreography, independent of Christmas singing.
+   if(dancing&&!fallen&&christmasPlaying===-1){
+     const p=danceBeat,beat=Math.sin(p),bounce=Math.pow(Math.abs(Math.sin(p)),1.5);
+     const section=Math.floor(Math.max(0,dancePhase)/8)%4;
+     const mix=.5-.5*Math.cos(Math.PI*Math.min(1,(Math.max(0,dancePhase)%8)/.7));
+     const pose=(n)=>{
+       if(n===0)return [2.15+.22*beat,-2.15+.22*beat,-.22+.25*beat,-.22-.25*beat,.22*Math.sin(p*.5)];
+       if(n===1)return [2.35+.25*beat,-1.35+.35*beat,-.35,-.55+.35*beat,.28*Math.sin(p*.5)];
+       if(n===2)return [1.55+.25*beat,-1.55+.25*beat,-.65+.35*beat,-.65-.35*beat,.32*Math.sin(p*.5)];
+       return [2.45+.15*beat,-2.45+.15*beat,-.32+.2*beat,-.32-.2*beat,.16*Math.sin(p*.5)];
+     };
+     const a=pose((section+3)%4),b=pose(section),v=i=>a[i]+(b[i]-a[i])*mix;
+     arms[0].rotation.set(v(2),.12*Math.sin(p*2),-v(0));
+     arms[1].rotation.set(v(3),-.12*Math.sin(p*2),-v(1));
+     leg1.rotation.set(-.48*Math.max(0,beat),0,-.13-.08*Math.max(0,-beat));
+     leg2.rotation.set(-.48*Math.max(0,-beat),0,.13+.08*Math.max(0,beat));
+     body.position.y=-.72+.065*bounce;mascot.position.y=.25+.07*bounce;
+     mascot.position.x=v(4);mascot.rotation.y=.22*Math.sin(p*.5);mascot.rotation.z=.075*beat;
+     head.rotation.z=-.045*beat;head.rotation.x=.035*Math.cos(p);
+   }
    camera.position.x=Math.sin(t*.32)*.13;camera.position.z=showSantaHat?5.9:5.55;camera.lookAt(0,showSantaHat?1.39:1.25,0);
    floorRing.material.opacity=.45+.18*Math.sin(t*1.4);
    sparkles.children.forEach(p=>{p.position.y+=Math.sin(t*.9+p.userData.phase)*.0003;});
@@ -1490,11 +1718,49 @@ document.getElementById('yupbro-b-mic')?.addEventListener('click',()=>document.d
 more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-more');more.setAttribute('aria-expanded',String(active));more.textContent=active?'✕ Fewer reactions':'✨ More reactions';});
 })();
 </script>
-<style>.yupbro-b.yupbro-b-more .welcome-character-slot .yupbro-reaction-controls button:nth-child(1),.yupbro-b.yupbro-b-more .welcome-character-slot .yupbro-reaction-controls button:nth-child(4){display:inline-block}</style>
 
 <script>
 // Open the relevant expandable panel when a shortcut or deep link targets it.
 (function(){function reveal(hash){if(!hash||hash.length<2)return;let el;try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch(e){return}if(!el)return;let parent=el.closest('details.explore-fold');if(parent)parent.open=true;}document.addEventListener('click',function(e){const a=e.target.closest('a[href^="#"]');if(a)reveal(a.getAttribute('href'));});window.addEventListener('hashchange',()=>reveal(location.hash));reveal(location.hash);})();
+</script>
+<script id="sanza-seasonal-countdown">
+(() => {
+  const host = document.querySelector('#welcome-gate .welcome-inner');
+  if (!host) return;
+  const panel = document.createElement('div');
+  panel.id = 'sanza-seasonal-banner';
+  panel.className = 'sanza-xmas-greeting';
+  panel.setAttribute('role', 'status');
+  host.prepend(panel);
+
+  const irelandDate = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Dublin', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const christmas = Date.UTC(2026, 11, 25);
+
+  function refresh() {
+    const now = new Date();
+    const parts = irelandDate.formatToParts(now);
+    const part = type => parts.find(entry => entry.type === type).value;
+    const day = [part('year'), part('month'), part('day')].join('-');
+    panel.hidden = day < '2026-11-28' || day > '2026-12-27';
+    if (panel.hidden) return;
+
+    if (day >= '2026-12-24') {
+      panel.textContent = '🎄 Happy Christmas From SanZa Food Hub! 🎄';
+      if (day === '2026-12-24') panel.textContent += ' • 1 day to go!';
+      return;
+    }
+
+    const minutes = Math.floor(Math.max(0, christmas - now.getTime()) / 60000);
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor(minutes % 1440 / 60);
+    panel.textContent = '🎅 ' + days + ' days · ' + hours + ' hours · ' + minutes % 60 + ' mins until Christmas! 🎄';
+  }
+
+  refresh();
+  setInterval(refresh, 60000);
+})();
 </script>
 </body>
 </html>
