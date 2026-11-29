@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a18">
+  <title>YupBro 4.0 · Motion Studio</title>
+</head>
+<body>
+  <main>
+    <header><span class="mark" aria-hidden="true">✦</span> MOTION STUDIO</header>
+    <section class="layout">
+      <div class="intro">
+        <h1>YupBro <em>4.0</em></h1>
+        <p>Give YupBro a cue and see what happens.</p>
+        <div class="actions" role="group" aria-label="Animation">
+          <button data-move="idle" aria-pressed="true">Idle</button>
+          <button data-move="shock" aria-pressed="false">Shock</button>
+          <button data-move="laugh" aria-pressed="false">Laugh</button>
+          <button data-move="dance" aria-pressed="false">Dance</button>
+          <button data-move="sing" aria-pressed="false">Sing ♫</button>
+        </div>
+      </div>
+      <figure>
+        <div id="stage" aria-label="Interactive 3D model of YupBro" role="region">
+          <div id="status" role="status">Loading YupBro…</div>
+        </div>
+        <figcaption>
+          <span>Drag to rotate · Pinch or scroll to zoom</span>
+          <div class="view" role="group" aria-label="Camera controls">
+            <button id="left" aria-label="Rotate left">←</button>
+            <button id="right" aria-label="Rotate right">→</button>
+            <button id="out" aria-label="Zoom out">−</button>
+            <button id="in" aria-label="Zoom in">+</button>
+            <button id="reset">Reset view</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
