@@ -32,8 +32,8 @@ async function start() {
   orbit.update();
   orbit.saveState();
 
-  scene.add(new THREE.HemisphereLight(0xe8ffe7, 0x516049, 1.65));
-  const key = new THREE.DirectionalLight(0xffedd6, 3.1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.5));
+  const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.position.set(-3, 5, 4);
   key.castShadow = true;
   key.shadow.mapSize.setScalar(mobile ? 512 : 1024);
@@ -41,7 +41,7 @@ async function start() {
   key.shadow.normalBias = .025;
   key.shadow.radius = 3;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xb7ffbf, 2.3);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.5);
   rim.position.set(2, 3, -4);
   scene.add(rim);
 
@@ -87,7 +87,7 @@ async function start() {
     mesh.frustumCulled = false;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    mesh.material = new THREE.MeshStandardMaterial({ color: 0xf2be72, roughness: .64 });
+    // Preserve the original GLB materials, textures and vertex colors.
     surfaces.push({ geometry, positions, rest: positions.array.slice() });
   });
 
