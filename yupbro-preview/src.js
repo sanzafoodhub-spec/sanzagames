@@ -15,13 +15,13 @@ scene.add(actor);
 
 async function start() {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.6));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.75 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   stage.prepend(renderer.domElement);
 
-  camera.position.set(.12, 1.15, 3.65);
+  camera.position.set(.12, 1.16, 4.05);
   const orbit = new OrbitControls(camera, renderer.domElement);
   orbit.target.set(0, 1, 0);
   orbit.enableDamping = true;
@@ -32,8 +32,8 @@ async function start() {
   orbit.update();
   orbit.saveState();
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.5));
-  const key = new THREE.DirectionalLight(0xffffff, 2.1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb0a69c, 1.7));
+  const key = new THREE.DirectionalLight(0xffffff, 1.65);
   key.position.set(-3, 5, 4);
   key.castShadow = true;
   key.shadow.mapSize.setScalar(mobile ? 512 : 1024);
@@ -41,10 +41,10 @@ async function start() {
   key.shadow.normalBias = .025;
   key.shadow.radius = 3;
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xfff7ed, .7);
-  fill.position.set(2, 2, 5);
+  const fill = new THREE.DirectionalLight(0xfff7ed, 1.05);
+  fill.position.set(1, 2.8, 5);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 1.5);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.1);
   rim.position.set(2, 3, -4);
   scene.add(rim);
 
@@ -89,6 +89,9 @@ async function start() {
     const normals = geometry.attributes.normal;
     normals.setUsage(THREE.DynamicDrawUsage);
     mesh.frustumCulled = false;
+    for (const mat of (Array.isArray(mesh.material) ? mesh.material : [mesh.material])) {
+      if (mat.map) { mat.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); mat.map.needsUpdate = true; }
+    }
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     surfaces.push({
