@@ -98,10 +98,11 @@ async function start() {
       const z = (p.z - center.z) / size.z;
       let hex = 0x171c35;
       if (y < .105) hex = 0xf0e9df;
-      else if (y > .79) {
-        hex = 0xb98260;
+      else if (y > .835 || (y > .805 && Math.abs(x) < .075)) {
+        hex = 0xc18c70;
         if (y > .955) hex = 0x171414;
-        else if (y > .875 && y < .915 && z > .04) hex = 0x121217;
+        else if (y > .889 && y < .913 && z > .13 && Math.abs(x) < .095) hex = 0x121217;
+        else if (y > .855 && y < .867 && z > .16 && Math.abs(x) < .035) hex = 0x805044;
       } else if (Math.abs(x) > .36 && y > .43 && y < .72) hex = 0xb98260;
       else if (y > .47 && y < .78 && z > .06 && Math.abs(x) < .13 && Math.abs(x) > .035 && y > .64 + Math.abs(x)*.5) hex = 0xcda34c;
       else if (y > .12 && y < .48 && Math.abs(x) > .15 && Math.abs(x) < .18) hex = 0xcda34c;
