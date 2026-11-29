@@ -21,7 +21,7 @@ async function start() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   stage.prepend(renderer.domElement);
 
-  camera.position.set(.12, 1.32, 4.7);
+  camera.position.set(.12, 1.15, 3.65);
   const orbit = new OrbitControls(camera, renderer.domElement);
   orbit.target.set(0, 1, 0);
   orbit.enableDamping = true;
@@ -87,7 +87,30 @@ async function start() {
     mesh.frustumCulled = false;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    // Preserve the original GLB materials, textures and vertex colors.
+    // Approximate reference palette in normalized model coordinates.
+    const colors = new Float32Array(positions.count * 3);
+    const p = new THREE.Vector3(), c = new THREE.Color();
+    const size = bounds.getSize(new THREE.Vector3());
+    for (let i = 0; i < positions.count; i++) {
+      p.fromBufferAttribute(positions,i);
+      const y = (p.y - bounds.min.y) / size.y;
+      const x = (p.x - center.x) / size.x;
+      const z = (p.z - center.z) / size.z;
+      let hex = 0x171c35;
+      if (y < .105) hex = 0xf0e9df;
+      else if (y > .79) {
+        hex = 0xb98260;
+        if (y > .955) hex = 0x171414;
+        else if (y > .875 && y < .915 && z > .04) hex = 0x121217;
+      } else if (Math.abs(x) > .36 && y > .43 && y < .72) hex = 0xb98260;
+      else if (y > .47 && y < .78 && z > .06 && Math.abs(x) < .13 && Math.abs(x) > .035 && y > .64 + Math.abs(x)*.5) hex = 0xcda34c;
+      else if (y > .12 && y < .48 && Math.abs(x) > .15 && Math.abs(x) < .18) hex = 0xcda34c;
+      c.setHex(hex);
+      colors.set([c.r,c.g,c.b],i*3);
+    }
+    geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+    mesh.material = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78});
+
     surfaces.push({ geometry, positions, rest: positions.array.slice() });
   });
 
