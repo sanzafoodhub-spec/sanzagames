@@ -33,7 +33,7 @@ async function start() {
   orbit.saveState();
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.5));
-  const key = new THREE.DirectionalLight(0xffffff, 2.5);
+  const key = new THREE.DirectionalLight(0xffffff, 2.1);
   key.position.set(-3, 5, 4);
   key.castShadow = true;
   key.shadow.mapSize.setScalar(mobile ? 512 : 1024);
@@ -41,6 +41,9 @@ async function start() {
   key.shadow.normalBias = .025;
   key.shadow.radius = 3;
   scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff7ed, .7);
+  fill.position.set(2, 2, 5);
+  scene.add(fill);
   const rim = new THREE.DirectionalLight(0xffffff, 1.5);
   rim.position.set(2, 3, -4);
   scene.add(rim);
@@ -74,6 +77,7 @@ async function start() {
   const { scene: model } = await new GLTFLoader().loadAsync('/yupbro.glb');
   const bounds = new THREE.Box3().setFromObject(model);
   const center = bounds.getCenter(new THREE.Vector3());
+  const modelHeight = bounds.max.y - bounds.min.y;
   model.position.set(-center.x, -bounds.min.y, -center.z);
   actor.add(model);
   const surfaces = [];
@@ -82,37 +86,17 @@ async function start() {
     const geometry = mesh.geometry;
     const positions = geometry.attributes.position;
     positions.setUsage(THREE.DynamicDrawUsage);
-    geometry.computeVertexNormals();
-    geometry.attributes.normal.setUsage(THREE.DynamicDrawUsage);
+    const normals = geometry.attributes.normal;
+    normals.setUsage(THREE.DynamicDrawUsage);
     mesh.frustumCulled = false;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    // Approximate reference palette in normalized model coordinates.
-    const colors = new Float32Array(positions.count * 3);
-    const p = new THREE.Vector3(), c = new THREE.Color();
-    const size = bounds.getSize(new THREE.Vector3());
-    for (let i = 0; i < positions.count; i++) {
-      p.fromBufferAttribute(positions,i);
-      const y = (p.y - bounds.min.y) / size.y;
-      const x = (p.x - center.x) / size.x;
-      const z = (p.z - center.z) / size.z;
-      let hex = 0x171c35;
-      if (y < .105) hex = 0xf0e9df;
-      else if (y > .835 || (y > .805 && Math.abs(x) < .075)) {
-        hex = 0xc18c70;
-        if (y > .955) hex = 0x171414;
-        else if (y > .889 && y < .913 && z > .13 && Math.abs(x) < .095) hex = 0x121217;
-        else if (y > .855 && y < .867 && z > .16 && Math.abs(x) < .035) hex = 0x805044;
-      } else if (Math.abs(x) > .36 && y > .43 && y < .72) hex = 0xb98260;
-      else if (y > .47 && y < .78 && z > .06 && Math.abs(x) < .13 && Math.abs(x) > .035 && y > .64 + Math.abs(x)*.5) hex = 0xcda34c;
-      else if (y > .12 && y < .48 && Math.abs(x) > .15 && Math.abs(x) < .18) hex = 0xcda34c;
-      c.setHex(hex);
-      colors.set([c.r,c.g,c.b],i*3);
-    }
-    geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
-    mesh.material = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78});
-
-    surfaces.push({ geometry, positions, rest: positions.array.slice() });
+    surfaces.push({
+      positions,
+      normals,
+      restPositions: positions.array.slice(),
+      restNormals: normals.array.slice(),
+    });
   });
 
   document.querySelector('#reset').onclick = () => {
@@ -182,16 +166,31 @@ async function start() {
 
     actor.position.set(pose.side * envelope, pose.lift * envelope, 0);
     actor.rotation.y = pose.turn * envelope;
-    for (const { geometry, positions, rest } of surfaces) {
-      for (let i = 0; i < rest.length; i += 3) {
-        const height = (rest[i + 1] - bounds.min.y) / (bounds.max.y - bounds.min.y);
+    const lean = .027 * idle + pose.lean * envelope;
+    const stretch = .016 * idle + pose.stretch * envelope;
+    const forward = pose.forward * envelope;
+    const verticalScale = 1 + stretch / modelHeight;
+    for (const { positions, normals, restPositions, restNormals } of surfaces) {
+      for (let i = 0; i < restPositions.length; i += 3) {
+        const height = (restPositions[i + 1] - bounds.min.y) / modelHeight;
         const bend = height * height;
-        positions.array[i] = rest[i] + bend * (.027 * idle + pose.lean * envelope);
-        positions.array[i + 1] = rest[i + 1] + height * (.016 * idle + pose.stretch * envelope);
-        positions.array[i + 2] = rest[i + 2] + bend * pose.forward * envelope;
+        positions.array[i] = restPositions[i] + bend * lean;
+        positions.array[i + 1] = restPositions[i + 1] + height * stretch;
+        positions.array[i + 2] = restPositions[i + 2] + bend * forward;
+
+        // Transform the baked normal with the inverse transpose of the bend.
+        // Copies of a vertex on different UV charts keep identical shading.
+        const slope = 2 * height / modelHeight;
+        const nx = restNormals[i];
+        const nz = restNormals[i + 2];
+        const ny = (restNormals[i + 1] - slope * (lean * nx + forward * nz)) / verticalScale;
+        const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        normals.array[i] = nx / length;
+        normals.array[i + 1] = ny / length;
+        normals.array[i + 2] = nz / length;
       }
       positions.needsUpdate = true;
-      geometry.computeVertexNormals();
+      normals.needsUpdate = true;
     }
     orbit.update();
     renderer.render(scene, camera);

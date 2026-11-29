@@ -1,6 +1,6 @@
 # YupBro 4.0
 
-A standalone Vite and Three.js preview using the supplied GLB. The model has 20,000 triangles and contains positions and indices. The preview computes normals and supplies a lit gold material.
+A standalone Vite and Three.js preview using the supplied 20,000-triangle mesh. The GLB embeds a 2048 × 2048 base-color texture baked from the original photograph. The bake aligns face and outfit details to the front of the mesh and uses sampled material tones for surfaces hidden from the camera. The texture stays on the mesh during all five motion cues.
 
 ## Run locally
 
