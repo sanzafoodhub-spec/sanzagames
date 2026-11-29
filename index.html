@@ -1220,7 +1220,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // Three quick pokes unlock a bonus filmi dance (the normal five-poke faint still works).
   let secretTapTimes=[];
   let personalityTapCount=0,lastPersonalityTap=0,personalityUntil=0,personalityMode='wink';
-  let reactionMode='laugh',reactionUntil=0;
+  let reactionMode='laugh',reactionUntil=0,shockStarted=0,laughStarted=0;
   const personalityLines=[
    ['OI! THAT’S MY FACE, BRO! 😂','cheeky'],
    ['HOW ARE YOU, MY SANZATION! 😎','hype'],
@@ -1238,7 +1238,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const reactionChoices=[['🤣 LAUGH','laugh'],['🕺 DANCE','dance'],['🛵 SCOOTY','scooty'],['😱 SHOCK','shock'],['🍫 MUNCH','snack']];
   let giggleContext=null;
   function playGiggle(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;giggleContext=giggleContext||new AC();if(giggleContext.state==='suspended')giggleContext.resume();const ctx=giggleContext,base=ctx.currentTime;[0,.19,.38,.62,.82].forEach((offset,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(430+(i%2)*110,base+offset);osc.frequency.exponentialRampToValueAtTime(760+(i%2)*90,base+offset+.075);osc.frequency.exponentialRampToValueAtTime(390,base+offset+.15);gain.gain.setValueAtTime(.0001,base+offset);gain.gain.exponentialRampToValueAtTime(.12,base+offset+.025);gain.gain.exponentialRampToValueAtTime(.0001,base+offset+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start(base+offset);osc.stop(base+offset+.17);});}catch(e){}}
-  reactionChoices.forEach(([label,mode])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='border:1px solid #d6ad45;border-radius:22px;background:#171923;color:#ffd34d;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer';b.addEventListener('click',()=>{if(fallen)return;if(mode==='dance'){if(danceUntil){stopDance();reactionMode='laugh';reactionUntil=0;return;}danceStyle=(danceStyle+1)%4;danceUntil=performance.now()+60000;startDanceMusic();danceBtn.classList.add('dancing');wrap.classList.add('yupbro-music-dancing');reactionMode='dance';reactionUntil=0;if(speech)speech.textContent='BHANGRA TIME! BALLE BALLE, BRO! 🕺';if(moodLabel){moodLabel.textContent='BHANGRA MODE ✨';moodLabel.dataset.mood='hype';}return;}if(danceUntil)stopDance();reactionMode=mode;reactionUntil=performance.now()+(mode==='scooty'?4600:3600);if(mode==='laugh')playGiggle();if(speech)speech.textContent=({laugh:'HAHAHAHA! AHAHA! MY BELLY HURTS! 🤣',scooty:'BRRRRR! WHEEEEE! YUP BROOOO! OUTTA MY WAYYYYY! 🛵💨',shock:'OH MY GARLIC NAAN! 😱',snack:'MUNCH MUNCH… SAVE ME A BROWNIE! 🍫'})[mode];if(moodLabel){moodLabel.textContent=label;moodLabel.dataset.mood=mode==='snack'?'snack':'hype';}});reactionPanel.appendChild(b);});
+  reactionChoices.forEach(([label,mode])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='border:1px solid #d6ad45;border-radius:22px;background:#171923;color:#ffd34d;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer';b.addEventListener('click',()=>{if(fallen)return;if(mode==='dance'){if(danceUntil){stopDance();reactionMode='laugh';reactionUntil=0;return;}danceStyle=(danceStyle+1)%4;danceUntil=performance.now()+60000;startDanceMusic();danceBtn.classList.add('dancing');wrap.classList.add('yupbro-music-dancing');reactionMode='dance';reactionUntil=0;if(speech)speech.textContent='BHANGRA TIME! BALLE BALLE, BRO! 🕺';if(moodLabel){moodLabel.textContent='BHANGRA MODE ✨';moodLabel.dataset.mood='hype';}return;}if(danceUntil)stopDance();reactionMode=mode;if(mode==='shock')shockStarted=performance.now();if(mode==='laugh')laughStarted=performance.now();reactionUntil=performance.now()+(mode==='scooty'?4600:3600);if(mode==='laugh')playGiggle();if(speech)speech.textContent=({laugh:'HAHAHAHA! AHAHA! MY BELLY HURTS! 🤣',scooty:'BRRRRR! WHEEEEE! YUP BROOOO! OUTTA MY WAYYYYY! 🛵💨',shock:'WHAT IS WRONG WITH YOU?! OH MY GARLIC NAAN! 😱',snack:'MUNCH MUNCH… SAVE ME A BROWNIE! 🍫'})[mode];if(moodLabel){moodLabel.textContent=label;moodLabel.dataset.mood=mode==='snack'?'snack':'hype';}});reactionPanel.appendChild(b);});
   (mascotShell||wrap).appendChild(reactionPanel);
   canvas.addEventListener('pointerdown',()=>{
     if(fallen)return;
@@ -1246,7 +1246,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     secretTapTimes=secretTapTimes.filter(t=>now-t<1700);secretTapTimes.push(now);
     if(now-lastPersonalityTap>2600)personalityTapCount=0;
     personalityTapCount++;lastPersonalityTap=now;personalityUntil=now+850;personalityMode=personalityTapCount%3===0?'wink':'bounce';
-    if(!danceUntil){const reactions=['laugh','dance','scooty','shock','snack'];reactionMode=reactions[Math.floor(Math.random()*reactions.length)];reactionUntil=now+1900;}
+    if(!danceUntil){const reactions=['laugh','dance','scooty','shock','snack'];reactionMode=reactions[Math.floor(Math.random()*reactions.length)];reactionUntil=now+1900;if(reactionMode==='shock')shockStarted=now;if(reactionMode==='laugh')laughStarted=now;}
     if(speech&&!danceUntil){
       const [line,nextMood]=personalityLines[Math.floor(Math.random()*personalityLines.length)];
       talk(line,1.16,1.04);if(moodLabel){moodLabel.textContent=nextMood==='snack'?'BROWNIE MODE 🍫':nextMood==='hype'?'HYPED UP! 🤪':'CHEEKY MODE 😏';moodLabel.dataset.mood=nextMood;}
@@ -1448,10 +1448,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    scootyRig.visible=reactionActive&&reactionMode==='scooty';if(scootyRig.visible){scootyRig.position.y=.0+Math.abs(reactionBeat)*.025;scootyRig.rotation.y=Math.sin(reactionTime*Math.PI*2)*.05;}
    brownieTreat.visible=reactionActive&&reactionMode==='snack';if(brownieTreat.visible){brownieTreat.position.y=-.23+Math.abs(reactionBeat)*.045;brownieTreat.rotation.z=-.16+Math.sin(reactionTime*Math.PI*4)*.06;}
    if(reactionActive){
-    if(reactionMode==='laugh'){fallPivot.rotation.z=Math.sin(reactionTime*Math.PI*8)*.20;body.position.y+=Math.abs(reactionBeat)*.16;head.rotation.z+=Math.sin(reactionTime*Math.PI*8)*.18;}
     if(reactionMode==='dance'){mascot.rotation.y+=Math.sin(reactionTime*Math.PI*6)*.48;body.position.y+=Math.abs(reactionBeat)*.12;arms[0].rotation.z+=1.15+Math.sin(reactionTime*Math.PI*8)*.25;arms[1].rotation.z-=1.15+Math.sin(reactionTime*Math.PI*8)*.25;leg1.rotation.x+=Math.max(0,reactionBeat)*.42;leg2.rotation.x+=Math.max(0,-reactionBeat)*.42;}
     if(reactionMode==='scooty'){mascot.position.x=Math.sin(reactionTime*Math.PI*2)*.07;mascot.rotation.z=-.035;body.position.y=.45+Math.abs(reactionBeat)*.018;arms[0].rotation.x=-.48;arms[1].rotation.x=-.48;arms[0].rotation.z=-.18;arms[1].rotation.z=.18;leg1.rotation.x=-.62;leg2.rotation.x=-.62;leg1.rotation.z=-.16;leg2.rotation.z=.16;}
-    if(reactionMode==='shock'){head.rotation.x-=.24;head.rotation.z+=Math.sin(reactionTime*Math.PI*2)*.10;arms[0].rotation.z+=.85;arms[1].rotation.z-=.85;body.position.y+=Math.max(0,reactionBeat)*.18;}
     if(reactionMode==='snack'){head.rotation.x+=.22+Math.abs(reactionBeat)*.06;arms[0].rotation.z-=.75;arms[1].rotation.z+=.75;body.position.y+=Math.abs(reactionBeat)*.045;}
    }else{mascot.position.x*=.82;}
    head.rotation.y=Math.sin(t*.8)*.12+(personalityActive?Math.sin((personalityUntil-now)*.008)*.13:0)+(dancing?Math.sin(danceBeat*(danceStyleNow===2?1:1.3))*(danceStyleNow===1?.34:.24):0);
@@ -1473,10 +1471,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    // Apply reaction poses after the normal idle/dance pose so they remain visible.
    if(reactionActive){
     const phase=(1900-(reactionUntil-now))/1900,beat=Math.sin(phase*Math.PI*8);
-    if(reactionMode==='laugh'){fallPivot.rotation.z=Math.sin(phase*Math.PI*8)*.22;body.position.y+=Math.abs(beat)*.20;head.rotation.z+=Math.sin(phase*Math.PI*8)*.22;}
     if(reactionMode==='dance'){mascot.rotation.y+=Math.sin(phase*Math.PI*6)*.55;body.position.y+=Math.abs(beat)*.15;arms[0].rotation.z+=1.45+Math.sin(phase*Math.PI*8)*.25;arms[1].rotation.z-=1.45+Math.sin(phase*Math.PI*8)*.25;leg1.rotation.x+=Math.max(0,beat)*.5;leg2.rotation.x+=Math.max(0,-beat)*.5;}
     if(reactionMode==='scooty'){mascot.position.x=Math.sin(phase*Math.PI*2)*.52;mascot.rotation.z=-.15;body.position.y+=Math.abs(beat)*.07;arms[0].rotation.x-=.4;arms[1].rotation.x-=.4;leg1.rotation.x+=.22;leg2.rotation.x+=.22;}
-    if(reactionMode==='shock'){head.rotation.x-=.32;head.rotation.z+=Math.sin(phase*Math.PI*2)*.12;arms[0].rotation.z+=1.0;arms[1].rotation.z-=1.0;body.position.y+=Math.max(0,beat)*.20;}
     if(reactionMode==='snack'){head.rotation.x+=.28+Math.abs(beat)*.08;arms[0].rotation.z-=.9;arms[1].rotation.z+=.9;body.position.y+=Math.abs(beat)*.06;}
    }else{mascot.position.x*=.82;mascot.rotation.z*=.82;}
 
@@ -1533,6 +1529,35 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
      body.position.y=-.72+.065*bounce;mascot.position.y=.25+.07*bounce;
      mascot.position.x=v(4);mascot.rotation.y=.22*Math.sin(p*.5);mascot.rotation.z=.075*beat;
      head.rotation.z=-.045*beat;head.rotation.x=.035*Math.cos(p);
+   }
+   // Laugh: belly clutch, rhythmic shoulder bounce, breath and recovery.
+   if(reactionActive&&reactionMode==='laugh'&&christmasPlaying===-1){
+     const p=THREE.MathUtils.clamp((now-laughStarted)/Math.max(1,reactionUntil-laughStarted),0,1);
+     const smooth=(x,a,b)=>THREE.MathUtils.smoothstep(x,a,b);
+     const hold=smooth(p,0,.08)*(1-smooth(p,.79,1));
+     const breath=1-.85*Math.exp(-Math.pow((p-.56)/.075,2));
+     const chuckle=(.5+.5*Math.sin((now-laughStarted)*.032))*hold*breath;
+     body.position.y+=.065*chuckle;body.rotation.x=.17*hold+.08*chuckle;
+     mascot.position.y+=.035*chuckle;mascot.rotation.z=.07*Math.sin(p*20)*hold;
+     head.rotation.x=-.13*hold+.28*chuckle;head.rotation.z=.09*Math.sin(p*24)*hold;
+     arms[0].rotation.set(-.95*hold,0,.48*hold);arms[1].rotation.set(-.95*hold,0,-.48*hold);
+     leg1.rotation.x=-.12*chuckle;leg2.rotation.x=-.12*chuckle;
+     eyeWhites.forEach(e=>e.scale.y=.12*(1-.78*hold));pupils.forEach(e=>e.scale.y=.065*(1-.78*hold));
+     mouthInner.visible=true;mouthInner.scale.y=.012+.065*hold+.045*chuckle;smile.visible=false;
+   }
+   // Shock: quick recoil, hands up, double take and eased recovery.
+   if(reactionActive&&reactionMode==='shock'&&christmasPlaying===-1){
+     const p=THREE.MathUtils.clamp((now-shockStarted)/Math.max(1,reactionUntil-shockStarted),0,1);
+     const smooth=(x,a,b)=>THREE.MathUtils.smoothstep(x,a,b);
+     const hold=smooth(p,0,.09)*(1-smooth(p,.68,1));
+     const jump=Math.sin(Math.PI*smooth(p,0,.24))*.23;
+     const wobble=Math.sin(p*42)*hold*(1-smooth(p,.25,.65));
+     mascot.position.y+=jump;mascot.position.x=-.12*hold;mascot.rotation.y=.18*hold;
+     body.rotation.x=-.12*hold;head.rotation.x=-.25*hold;head.rotation.y=.24*Math.sin(p*15)*hold;head.rotation.z=.09*wobble;
+     arms[0].rotation.set(-.45*hold,0,-2.15*hold);arms[1].rotation.set(-.45*hold,0,2.15*hold);
+     leg1.rotation.x=-.22*hold;leg2.rotation.x=.18*hold;
+     eyeWhites.forEach(e=>e.scale.y=.12*(1+.38*hold));pupils.forEach(e=>e.scale.y=.065*(1+.12*hold));
+     mouthInner.visible=true;mouthInner.scale.y=.012+.085*hold;smile.visible=false;
    }
    camera.position.x=Math.sin(t*.32)*.13;camera.position.z=showSantaHat?5.9:5.55;camera.lookAt(0,showSantaHat?1.39:1.25,0);
    floorRing.material.opacity=.45+.18*Math.sin(t*1.4);
