@@ -1821,5 +1821,5 @@ more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-
   setInterval(refresh, 60000);
 })();
 </script>
-</body>
+<script>(()=>{const host=document.querySelector('#welcome-gate .welcome-inner');if(!host)return;const a=document.createElement('a');a.textContent='🎅 Track Santa';a.href='/santa-tracker.html';a.style.cssText='display:inline-block;margin:8px auto;padding:12px 22px;background:#a71930;color:white;border:1px solid #ffd36a;border-radius:24px;font-weight:800;text-decoration:none';host.prepend(a);function refresh(){a.hidden=Date.now()<Date.UTC(2026,11,24)||Date.now()>=Date.UTC(2026,11,25);a.style.display=a.hidden?'none':'inline-block'}refresh();setInterval(refresh,1000)})();</script></body>
 </html>
