@@ -1821,5 +1821,38 @@ more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-
   setInterval(refresh, 60000);
 })();
 </script>
+<style>
+#sanza-santa-tracker{margin:8px auto;width:min(100%,520px);box-sizing:border-box;color:#fff;text-align:center;font:inherit}
+#sanza-santa-tracker[hidden],#sanza-santa-details[hidden]{display:none!important}
+#sanza-santa-toggle{background:#a71930;color:white;border:1px solid #ffd36a;border-radius:22px;padding:10px 20px;font-weight:800;cursor:pointer}
+#sanza-santa-details{margin-top:8px;padding:12px;border:1px solid #d6ad45;border-radius:16px;background:#102338;overflow:hidden}
+#sanza-santa-details svg{width:100%;height:auto;display:block;background:#193b57;border-radius:10px}
+#sanza-santa-details a{color:#ffe09a;text-decoration:underline}
+#sanza-santa-details p{margin:7px 0;font-size:13px;color:white}
+</style>
+<script id="sanza-santa-tracker-script">
+(()=>{
+ const host=document.querySelector('#welcome-gate .welcome-inner');if(!host)return;
+ const root=document.createElement('section');root.id='sanza-santa-tracker';root.hidden=true;
+ root.innerHTML='<button id="sanza-santa-toggle" type="button" aria-expanded="false" aria-controls="sanza-santa-details">🎅 Track Santa</button><div id="sanza-santa-details" hidden><strong>SanZa Santa Tracker</strong><p>Festive simulation • Not live location data</p><svg viewBox="0 0 360 180" role="img" aria-label="Illustrated world map with simulated Santa route"><g fill="#57876c" stroke="#90b69b" stroke-width="1"><path d="M12 38L39 17 81 20 112 39 100 59 79 65 66 91 48 73 32 58Z"/><path d="M83 94L111 100 126 123 109 155 94 170 88 135Z"/><path d="M157 39L181 25 218 31 246 20 288 33 333 52 315 76 286 79 269 105 249 85 228 68 200 68 182 59 163 66Z"/><path d="M165 72L203 72 220 96 200 135 183 145 171 112 153 89Z"/><path d="M282 120L315 114 336 137 320 151 286 145Z"/></g><polyline id="sanza-santa-route" fill="none" stroke="#ffd36a" stroke-dasharray="4 4" stroke-width="2"/><text id="sanza-santa-sleigh" font-size="20" text-anchor="middle" dominant-baseline="central">🛷</text></svg><p id="sanza-santa-location" aria-live="polite"></p><p id="sanza-santa-presents"></p><p id="sanza-santa-ireland"></p><p>YupBro: SANTA IS COMING, BROOO! 🎄</p><p><a href="https://www.noradsanta.org/" target="_blank" rel="noopener noreferrer">NORAD tracker</a> · <a href="https://santatracker.google.com/" target="_blank" rel="noopener noreferrer">Google tracker</a></p></div>';
+ const banner=document.getElementById('sanza-seasonal-banner');if(banner)banner.after(root);else host.prepend(root);
+ const btn=root.querySelector('button'),details=root.querySelector('#sanza-santa-details');
+ btn.addEventListener('click',()=>{details.hidden=!details.hidden;btn.setAttribute('aria-expanded',String(!details.hidden));});
+ const start=Date.UTC(2026,11,24),end=Date.UTC(2026,11,25),arrival=Date.UTC(2026,11,24,22);
+ const stops=[[0,'North Pole',180,6],[.18,'New Zealand',354,151],[.29,'Australia',315,130],[.43,'Japan',319,54],[.58,'India',258,77],[.70,'Africa',194,100],[.82,'Europe',193,43],[22/24,'Ireland',171,37],[.97,'Atlantic Ocean',130,55],[1,'Christmas complete',65,55]];
+ root.querySelector('#sanza-santa-route').setAttribute('points',stops.map(v=>v[2]+','+v[3]).join(' '));
+ const preview=new URLSearchParams(location.search).get('santaPreview')==='1'&&location.hostname.endsWith('.vercel.app')&&location.hostname!=='sanzagames-preview-sanza3.vercel.app';
+ function refresh(){
+ const real=Date.now(),now=preview?start+((real/1000)%120)/120*(end-start):real;
+ root.hidden=now<start||now>=end+86400000;if(root.hidden)return;
+ const p=Math.max(0,Math.min(1,(now-start)/(end-start)));let i=0;while(i<stops.length-2&&p>=stops[i+1][0])i++;
+ const a=stops[i],b=stops[i+1],f=(p-a[0])/(b[0]-a[0]);const sleigh=root.querySelector('#sanza-santa-sleigh');sleigh.setAttribute('x',a[2]+(b[2]-a[2])*f);sleigh.setAttribute('y',a[3]+(b[3]-a[3])*f);
+ root.querySelector('#sanza-santa-location').textContent=p===1?'🎁 Santa has delivered his presents!':'📍 Simulated journey: '+a[1]+' → '+b[1];
+ root.querySelector('#sanza-santa-presents').textContent='🎁 Simulated presents: '+Math.floor(p*2000000000).toLocaleString('en-IE');
+ root.querySelector('#sanza-santa-ireland').textContent=now>=arrival?'🇮🇪 Santa has reached Ireland in our simulation!':'🇮🇪 Simulated Ireland arrival: 10 pm Christmas Eve';
+ }
+ refresh();setInterval(refresh,1000);
+})();
+</script>
 </body>
 </html>
