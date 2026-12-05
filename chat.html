@@ -286,7 +286,7 @@ function updateOwnerPushControls(){
  $("ownerPushControls").hidden=!owner;
  const button=$("ownerPushToggle");button.textContent=ownerPushWanted?"🔔 Notifications ON":"🔕 Notifications OFF";button.setAttribute("aria-pressed",String(ownerPushWanted));button.disabled=ownerPushBusy;
  if(!pushSupported())$("ownerPushStatus").textContent="This browser does not support secure push notifications.";
- else $("ownerPushStatus").textContent=ownerPushWanted?"Enabled on this device. Alerts are suppressed while chat is active.":"Notifications are off on this device.";
+ else $("ownerPushStatus").textContent=ownerPushWanted?(Notification.permission!=="granted"?"ON preference saved. Allow notifications in browser settings.":ownerPushSubscription?"Enabled on this device. Alerts are suppressed while chat is active.":"ON preference saved. Reopen chat to retry device registration."):"Notifications are off on this device.";
 }
 async function ownerPushPresence(active){
  if(!ownerPushWanted||!ownerPushSubscription||!session||me?.id!==OWNER_ID||!isModerator)return;
@@ -317,11 +317,19 @@ $("ownerPushToggle").addEventListener("click",async()=>{
  finally{ownerPushBusy=false;updateOwnerPushControls();}
 });
 async function restoreOwnerPush(){
- if(!ownerPushWanted||!pushSupported()||me?.id!==OWNER_ID||!isModerator)return;
- try{const reg=await navigator.serviceWorker.getRegistration("/");ownerPushSubscription=await reg?.pushManager.getSubscription()||null;
- if(ownerPushSubscription)await ownerPushPresence(!document.hidden);
- else {$("ownerPushStatus").textContent="Tap Notifications ON again to finish device registration.";ownerPushWanted=false;localStorage.setItem(OWNER_PUSH_PREF,"off");}}
- catch(e){}
+ if(!ownerPushWanted||!pushSupported()||me?.id!==OWNER_ID||!isModerator||ownerPushBusy)return;
+ ownerPushBusy=true;
+ try{
+  if(Notification.permission!=="granted")return;
+  const key=await api("owner_push_key");
+  const reg=await navigator.serviceWorker.register("/sanza-chat-owner-push-sw.js",{scope:"/"});
+  const ready=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription()||await ready.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:vapidBytes(key.publicKey)});
+  await api("owner_push_on",{endpoint:sub.endpoint,keys:sub.toJSON().keys});
+  ownerPushSubscription=sub;
+  await ownerPushPresence(!document.hidden);
+ }catch(e){ownerPushSubscription=null;}
+ finally{ownerPushBusy=false;updateOwnerPushControls();}
 }
 document.addEventListener("visibilitychange",()=>{void ownerPushPresence(!document.hidden)});
 setInterval(()=>{if(!document.hidden)void ownerPushPresence(true)},20000);
