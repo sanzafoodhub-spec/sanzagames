@@ -647,6 +647,7 @@ body:has(#welcome-gate.yupbro-b:not([hidden])) :is(.sanza-floating-nav,.sanza-fl
   <h1>HOWAYA, YA<br><span class="hero-title">ABSOLUTE LEGEND?! 😂</span></h1>
   <p class="intro">One SanZa. One Family. Endless craic! 😂 Play our games, meet Yup Bro, discover SanZa Grinds, watch our videos and join the newsletter for family fun, updates and offers. Come for a game, stay for the laughs!</p>
   <div class="hero-actions"><a class="btn" href="#games">🎮 LET'S PLAY ↓</a><a class="btn btn-ghost" href="#sanza-hub">EXPLORE THE HUB</a></div>
+  <div class="hero-actions" id="santaTrackerCta" hidden><a class="btn" href="/santa-tracker.html">🎅 TRACK SANTA LIVE 🌍</a></div>
 </section>
 
 
@@ -1820,6 +1821,9 @@ more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-
   refresh();
   setInterval(refresh, 60000);
 })();
+</script>
+<script>
+(()=>{try{const d=new Intl.DateTimeFormat("en-IE",{timeZone:"Europe/Dublin",day:"2-digit",month:"2-digit"}).format(new Date());if(d==="24/12"){const el=document.getElementById("santaTrackerCta");if(el)el.hidden=false;}}catch(e){}})();
 </script>
 </body>
 </html>
