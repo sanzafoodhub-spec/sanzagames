@@ -1830,9 +1830,9 @@ more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-
     }).format(new Date());
     if (date !== "24/12") return;
     const host = document.querySelector("#welcome-gate .welcome-inner");
-    if (!host || document.getElementById("santaTrackerCta")) return;
+    if (!host || document.getElementById("santaTrackerWelcomeCta")) return;
     const link = document.createElement("a");
-    link.id = "santaTrackerCta";
+    link.id = "santaTrackerWelcomeCta";
     link.href = "/santa-tracker.html";
     link.textContent = "🎅 TRACK SANTA LIVE 🌍";
     link.setAttribute("aria-label", "Open the SanZa Santa Tracker");
