@@ -1822,8 +1822,26 @@ more.addEventListener('click',()=>{const active=gate.classList.toggle('yupbro-b-
   setInterval(refresh, 60000);
 })();
 </script>
-<script>
-(()=>{try{const d=new Intl.DateTimeFormat("en-IE",{timeZone:"Europe/Dublin",day:"2-digit",month:"2-digit"}).format(new Date());if(d==="24/12"){const el=document.getElementById("santaTrackerCta");if(el)el.hidden=false;}}catch(e){}})();
+<script id="sanza-santa-home-cta">
+(()=> {
+  try {
+    const date = new Intl.DateTimeFormat("en-IE", {
+      timeZone: "Europe/Dublin", day: "2-digit", month: "2-digit"
+    }).format(new Date());
+    if (date !== "24/12") return;
+    const host = document.querySelector("#welcome-gate .welcome-inner");
+    if (!host || document.getElementById("santaTrackerCta")) return;
+    const link = document.createElement("a");
+    link.id = "santaTrackerCta";
+    link.href = "/santa-tracker.html";
+    link.textContent = "🎅 TRACK SANTA LIVE 🌍";
+    link.setAttribute("aria-label", "Open the SanZa Santa Tracker");
+    link.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;width:min(92%,560px);min-height:54px;margin:12px auto 18px;padding:14px 20px;border:2px solid #ffd34d;border-radius:16px;background:linear-gradient(110deg,#087a43,#b31328);color:#fff;text-decoration:none;text-align:center;font:1000 16px system-ui,sans-serif;letter-spacing:.5px;box-shadow:0 7px 24px #0005;position:relative;z-index:5";
+    const banner = document.getElementById("sanza-seasonal-banner");
+    if (banner && banner.parentNode === host) banner.insertAdjacentElement("afterend", link);
+    else host.prepend(link);
+  } catch (error) { console.warn("Santa Tracker link could not be added", error); }
+})();
 </script>
 </body>
 </html>
